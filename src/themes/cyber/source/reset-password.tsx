@@ -17,7 +17,7 @@ interface ResetPasswordEmailProps {
     url: string;
     userName?: string;
     appName: string;
-    expiresIn?: string;
+
     brandColor: string;
     buttonText: string;
     backgroundColor: string;
@@ -31,7 +31,7 @@ export const ResetPasswordEmail = ({
     url = 'https://example.com/reset',
     userName = 'there',
     appName = 'MyApp',
-    expiresIn = '1 hour',
+
     brandColor = '#00ff41',
     buttonText = '#000000',
     backgroundColor = '#000000',
@@ -49,6 +49,7 @@ export const ResetPasswordEmail = ({
             <Body style={{ ...main, backgroundColor: backgroundColor }}>
                 <Container style={{
                     ...container,
+                    backgroundColor: secondaryBackground,
                     borderColor: borderColor,
                     boxShadow: `0 0 10px ${borderColor}`
                 }}>
@@ -77,10 +78,6 @@ export const ResetPasswordEmail = ({
                                 RESET_ACCESS_KEY
                             </Button>
                         </Section>
-
-                        <Text style={{ ...hint, color: secondaryTextColor, border: `1px dashed ${secondaryTextColor}`, padding: '10px' }}>
-                            SESSION TERMINATES IN: {expiresIn}
-                        </Text>
 
                         <Text style={{ ...hint, color: secondaryTextColor }}>
                             MANUAL OVERRIDE:

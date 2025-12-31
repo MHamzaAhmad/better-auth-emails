@@ -12,13 +12,13 @@ export const emails = createEmails({
     appName: 'Next.js Example',
     theme: "cyber",
     colors: {
-        brandColor: "#252525ff",
-        buttonText: "#fdfdfdff",
-        backgroundColor: "#dad9d9ff",
-        textColor: "#000000ff",
-        secondaryBackground: "#252525ff",
-        secondaryTextColor: "#fdfdfdff",
-        borderColor: "#252525ff",
+        brandColor: "#252525",
+        buttonText: "#fdfdfd",
+        backgroundColor: "#dad9d9",
+        textColor: "#000000",
+        secondaryBackground: "#252525",
+        secondaryTextColor: "#fdfdfd",
+        borderColor: "#252525",
     }
 });
 

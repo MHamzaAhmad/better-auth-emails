@@ -50,6 +50,7 @@ export const VerificationEmail = ({
             <Body style={{ ...main, backgroundColor: backgroundColor }}>
                 <Container style={{
                     ...container,
+                    backgroundColor: secondaryBackground,
                     borderColor: borderColor,
                     boxShadow: `0 0 10px ${borderColor}`
                 }}>

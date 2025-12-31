@@ -17,7 +17,7 @@ interface ResetPasswordEmailProps {
     url: string;
     userName?: string;
     appName: string;
-    expiresIn?: string;
+
     brandColor: string;
     buttonText: string;
     backgroundColor: string;
@@ -31,7 +31,7 @@ export const ResetPasswordEmail = ({
     url = 'https://example.com/reset',
     userName = 'there',
     appName = 'MyApp',
-    expiresIn = '1 hour',
+
     brandColor = '#111827',
     buttonText = '#ffffff',
     backgroundColor = '#ffffff',
@@ -76,8 +76,7 @@ export const ResetPasswordEmail = ({
                         </Section>
 
                         <Text style={{ ...hint, color: secondaryTextColor }}>
-                            This link will expire in {expiresIn}. If you didn't request a
-                            password reset, you can safely ignore this email.
+                            If you didn't request a password reset, you can safely ignore this email.
                         </Text>
 
                         <Hr style={{ ...hr, borderColor: borderColor }} />

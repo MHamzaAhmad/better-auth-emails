@@ -67,7 +67,6 @@ export interface ResetPasswordEmailData {
     url: string;
     userName?: string;
     appName: string;
-    expiresIn?: string;
 }
 
 /**
