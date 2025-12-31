@@ -1,0 +1,20 @@
+# Source files (already excluded by files: ["dist"] but good to be explicit)
+src/
+mjml/
+scripts/
+examples/
+tests/
+
+# Test files
+*.test.ts
+*.test.tsx
+vitest.config.ts
+coverage/
+
+# Build tools config
+tsconfig.json
+tsup.config.ts
+pnpm-lock.yaml
+pnpm-workspace.yaml
+.gitignore
+.git
