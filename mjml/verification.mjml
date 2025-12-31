@@ -1,0 +1,26 @@
+<mj-section padding-top="0" padding-bottom="{{sectionPadding}}px" padding-left="{{sectionPadding}}px" padding-right="{{sectionPadding}}px">
+  <mj-column>
+    <mj-text font-size="16px" line-height="24px">
+      Hi {{userName}},
+    </mj-text>
+
+    <mj-text font-size="16px" line-height="24px" padding-top="16px">
+      Thank you for signing up! Please verify your email address by clicking the button below.
+    </mj-text>
+
+    <mj-button href="{{url}}" background-color="{{primary}}" color="{{primaryForeground}}" border-radius="{{buttonRadius}}" font-weight="600" font-size="16px" padding-top="32px" padding-bottom="32px" inner-padding="14px 32px">
+      Verify Email Address
+    </mj-button>
+
+    <mj-text font-size="14px" line-height="22px" color="{{mutedForeground}}">
+      This link will expire in {{expiresIn}}. If you didn't create an account, you can safely ignore this email.
+    </mj-text>
+
+    <mj-text font-size="12px" line-height="20px" color="{{mutedForeground}}" padding-top="24px">
+      If the button doesn't work, copy and paste this link into your browser:
+    </mj-text>
+    <mj-text font-size="12px" line-height="20px" color="{{primary}}" padding-top="4px">
+      {{url}}
+    </mj-text>
+  </mj-column>
+</mj-section>

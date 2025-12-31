@@ -1,0 +1,30 @@
+<mj-section padding-top="0" padding-bottom="{{sectionPadding}}px" padding-left="{{sectionPadding}}px" padding-right="{{sectionPadding}}px">
+  <mj-column>
+    <mj-text font-size="24px" font-weight="600" line-height="32px">
+      Welcome to {{appName}}! 🎉
+    </mj-text>
+
+    <mj-text font-size="16px" line-height="24px" padding-top="16px">
+      Hi {{userName}},
+    </mj-text>
+
+    <mj-text font-size="16px" line-height="24px" padding-top="16px">
+      Thank you for joining {{appName}}. We're thrilled to have you on board!
+    </mj-text>
+
+    <mj-text font-size="16px" line-height="24px" padding-top="16px">
+      If you have any questions or need help getting started, don't hesitate to reach out to our support team.
+    </mj-text>
+
+    {{#if ctaUrl}}
+    <mj-button href="{{ctaUrl}}" background-color="{{primary}}" color="{{primaryForeground}}" border-radius="{{buttonRadius}}" font-weight="600" font-size="16px" padding-top="32px" padding-bottom="16px" inner-padding="14px 32px">
+      {{ctaText}}
+    </mj-button>
+    {{/if}}
+
+    <mj-text font-size="16px" line-height="24px" padding-top="{{ctaPadding}}px">
+      Best regards,<br/>
+      The {{appName}} Team
+    </mj-text>
+  </mj-column>
+</mj-section>
