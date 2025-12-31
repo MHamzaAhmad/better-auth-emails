@@ -1,15 +1,7 @@
 import { createProvider } from './providers';
-import { getTheme } from './themes';
-import type { EmailTheme } from './themes';
+import { getTheme, mergeColors } from './themes';
+import type { ThemeModule, ThemeType, ThemeColors } from './themes';
 import type { EmailProvider } from './providers';
-
-// Templates will be imported after build
-import {
-    renderVerificationEmail,
-    renderResetPasswordEmail,
-    renderMagicLinkEmail,
-    renderOtpEmail,
-} from './templates';
 
 /**
  * Configuration for createEmails
@@ -23,10 +15,10 @@ export interface EmailsConfig {
     from: string;
     /** Your app name (shown in emails) */
     appName: string;
-    /** Theme preset or custom theme */
-    theme?: 'minimal' | 'modern';
-    /** Custom theme colors */
-    colors?: Record<string, string>;
+    /** Theme preset (layout + design) */
+    theme?: ThemeType;
+    /** Custom theme colors (strictly typed) */
+    colors?: Partial<ThemeColors>;
 }
 
 /**
@@ -74,7 +66,7 @@ export interface Emails {
     provider: EmailProvider;
 
     /** Access to the theme */
-    theme: EmailTheme;
+    theme: ThemeModule;
 }
 
 /**
@@ -92,6 +84,7 @@ export interface Emails {
  *   from: 'hello@myapp.com',
  *   appName: 'MyApp',
  *   theme: 'modern',
+ *   colors: { primary: '#ff0000' }, // Optional overrides
  * });
  *
  * // Use with Better Auth - direct passthrough!
@@ -108,7 +101,8 @@ export interface Emails {
  * ```
  */
 export function createEmails(config: EmailsConfig): Emails {
-    const theme = getTheme(config.theme ?? 'minimal', config.colors);
+    const theme = getTheme(config.theme ?? 'minimal');
+    const colors = mergeColors(theme.defaultColors, config.colors);
     const provider = createProvider(config.provider, {
         apiKey: config.apiKey,
         from: config.from,
@@ -116,13 +110,13 @@ export function createEmails(config: EmailsConfig): Emails {
 
     return {
         sendVerificationEmail: async ({ user, url }) => {
-            const html = renderVerificationEmail(
+            const html = theme.renderVerificationEmail(
                 {
                     url,
                     userName: user.name,
                     appName: config.appName,
                 },
-                theme
+                colors
             );
 
             await provider.send({
@@ -133,13 +127,13 @@ export function createEmails(config: EmailsConfig): Emails {
         },
 
         sendResetPassword: async ({ user, url }) => {
-            const html = renderResetPasswordEmail(
+            const html = theme.renderResetPasswordEmail(
                 {
                     url,
                     userName: user.name,
                     appName: config.appName,
                 },
-                theme
+                colors
             );
 
             await provider.send({
@@ -150,12 +144,12 @@ export function createEmails(config: EmailsConfig): Emails {
         },
 
         sendMagicLink: async ({ email, url }) => {
-            const html = renderMagicLinkEmail(
+            const html = theme.renderMagicLinkEmail(
                 {
                     url,
                     appName: config.appName,
                 },
-                theme
+                colors
             );
 
             await provider.send({
@@ -166,13 +160,13 @@ export function createEmails(config: EmailsConfig): Emails {
         },
 
         sendOTP: async ({ email, otp, type }) => {
-            const html = renderOtpEmail(
+            const html = theme.renderOtpEmail(
                 {
                     otp,
                     type,
                     appName: config.appName,
                 },
-                theme
+                colors
             );
 
             const subjects = {

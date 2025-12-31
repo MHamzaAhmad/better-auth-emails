@@ -16,28 +16,13 @@ export {
 // ─── Themes ──────────────────────────────────────────────────────────────────
 export {
     getTheme,
-    createTheme,
-    minimalTheme,
-    modernTheme,
-    defaultColors,
+    loadTheme,
     mergeColors,
     type ThemeType,
     type ThemeColors,
-    type EmailTheme,
-    type ButtonStyle,
-    type HeaderStyle,
-} from './themes';
-
-// ─── Templates (for advanced usage) ──────────────────────────────────────────
-export {
-    renderVerificationEmail,
-    renderResetPasswordEmail,
-    renderWelcomeEmail,
-    renderMagicLinkEmail,
-    renderOtpEmail,
+    type ThemeModule,
     type VerificationEmailData,
     type ResetPasswordEmailData,
-    type WelcomeEmailData,
     type MagicLinkEmailData,
     type OtpEmailData,
-} from './templates';
+} from './themes';

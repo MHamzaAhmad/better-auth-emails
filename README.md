@@ -1,14 +1,14 @@
 # Better Auth Emails
 
-A lightweight, framework-agnostic email plugin for [Better Auth](https://github.com/better-auth/better-auth) with pre-compiled MJML templates and theme support.
+A lightweight, framework-agnostic email plugin for [Better Auth](https://github.com/better-auth/better-auth) with pre-compiled **React Email** templates and strict type support.
 
 ## Features
 
 - 🚀 **Simple API** - Configure once, use everywhere with direct passthrough
 - 📧 **All Email Types** - Verification, Password Reset, Magic Link, OTP
-- 🎨 **Theming** - Built-in `minimal` and `modern` themes
-- ⚡ **Lightweight** - ~36KB, no runtime dependencies
-- 🔒 **Type-safe** - Full TypeScript support
+- 🎨 **Theming** - Built-in `minimal` and `modern` themes with **complete layouts** (not just colors)
+- 🏗️ **Zero Runtime** - React Email templates are compiled to tiny static HTML (~6KB) at build time
+- 🔒 **Type-safe** - Strict TypeScript types for customization
 
 ## Installation
 

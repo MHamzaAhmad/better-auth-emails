@@ -1,59 +1,52 @@
-import type { ThemeColors } from './colors';
-import { mergeColors } from './colors';
-import type { EmailTheme } from './types';
-import { minimalTheme } from './minimal';
-import { modernTheme } from './modern';
+export type {
+    ThemeColors,
+    ThemeModule,
+    ThemeType,
+    VerificationEmailData,
+    ResetPasswordEmailData,
+    MagicLinkEmailData,
+    OtpEmailData,
+} from './types';
 
-export type { ThemeColors } from './colors';
-export type { EmailTheme, ButtonStyle, HeaderStyle } from './types';
-export { defaultColors, mergeColors } from './colors';
-export { minimalTheme } from './minimal';
-export { modernTheme } from './modern';
+import type { ThemeColors, ThemeModule, ThemeType } from './types';
 
-/**
- * Available theme presets
- */
-export type ThemeType = 'minimal' | 'modern';
+import minimalTheme from './minimal/index';
+import modernTheme from './modern/index';
 
 /**
- * Theme registry for looking up presets
+ * Async theme loader (RSC/Next.js compatible)
+ * Only loads the selected theme, keeping bundle size small
  */
-const themeRegistry: Record<ThemeType, EmailTheme> = {
-    minimal: minimalTheme,
-    modern: modernTheme,
-};
-
-/**
- * Get a theme preset with optional color overrides
- * @param type - Theme preset name
- * @param colorOverrides - Optional partial color overrides
- * @returns Complete EmailTheme with merged colors
- */
-export function getTheme(
-    type: ThemeType,
-    colorOverrides?: Partial<ThemeColors>
-): EmailTheme {
-    const baseTheme = themeRegistry[type];
-
-    if (!colorOverrides) {
-        return baseTheme;
+export async function loadTheme(type: ThemeType): Promise<ThemeModule> {
+    switch (type) {
+        case 'minimal':
+            return (await import('./minimal/index')).default;
+        case 'modern':
+            return (await import('./modern/index')).default;
+        default:
+            throw new Error(`Unknown theme: ${type}`);
     }
-
-    return {
-        ...baseTheme,
-        colors: mergeColors({ ...baseTheme.colors, ...colorOverrides }),
-    };
 }
 
 /**
- * Create a fully custom theme
- * @param config - Partial theme config, missing values use minimal theme defaults
- * @returns Complete EmailTheme
+ * Sync theme getter
+ * Note: This imports all themes, use loadTheme() for better tree-shaking
  */
-export function createTheme(config: Partial<EmailTheme>): EmailTheme {
-    return {
-        ...minimalTheme,
-        ...config,
-        colors: mergeColors(config.colors),
+export function getTheme(type: ThemeType): ThemeModule {
+    const themes: Record<ThemeType, ThemeModule> = {
+        minimal: minimalTheme,
+        modern: modernTheme,
     };
+    return themes[type];
+}
+
+/**
+ * Merge user color overrides with theme defaults
+ */
+export function mergeColors(
+    defaults: ThemeColors,
+    overrides?: Partial<ThemeColors>
+): ThemeColors {
+    if (!overrides) return { ...defaults };
+    return { ...defaults, ...overrides };
 }

@@ -1,7 +1,7 @@
 {
   "name": "better-auth-emails",
   "version": "0.1.0",
-  "description": "A lightweight, customizable email plugin for Better Auth with pre-compiled MJML templates and theme support",
+  "description": "A lightweight, customizable email plugin for Better Auth with pre-compiled React Email templates and theme support",
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
@@ -23,8 +23,8 @@
   ],
   "scripts": {
     "dev": "tsup --watch",
-    "build": "pnpm build:templates && tsup",
-    "build:templates": "tsx scripts/compile-templates.ts",
+    "build": "pnpm build:themes && tsup",
+    "build:themes": "tsx scripts/compile-themes.ts",
     "test": "vitest",
     "test:coverage": "vitest --coverage",
     "test:integration": "vitest run tests/integration",
@@ -36,7 +36,7 @@
     "better-auth",
     "email",
     "authentication",
-    "mjml",
+    "react-email",
     "resend",
     "email-templates"
   ],
@@ -56,12 +56,15 @@
     }
   },
   "devDependencies": {
-    "@types/mjml": "^4.7.4",
+    "@react-email/components": "^0.0.31",
+    "@react-email/render": "^1.0.4",
     "@types/node": "^20.0.0",
+    "@types/react": "^19.2.7",
     "@vitest/coverage-v8": "^2.0.0",
     "better-auth": "^1.0.0",
     "dotenv": "^16.4.5",
-    "mjml": "^4.15.3",
+    "html-minifier-terser": "^7.2.0",
+    "react": "^19.0.0",
     "resend": "^4.0.0",
     "terser": "^5.44.1",
     "tsup": "^8.0.0",
