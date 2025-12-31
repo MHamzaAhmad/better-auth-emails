@@ -70,8 +70,7 @@ export const OtpEmail = ({
                         </Section>
 
                         <Text style={{ ...hint, color: secondaryTextColor }}>
-                            Code expires in 10 minutes. If you didn't request this, you can
-                            safely ignore this email.
+                            If you didn't request this code, you can safely ignore this email.
                         </Text>
                     </Section>
 

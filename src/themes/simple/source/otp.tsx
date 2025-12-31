@@ -67,9 +67,7 @@ export const OtpEmail = ({
                             </Text>
                         </Section>
 
-                        <Text style={{ ...hint, color: secondaryTextColor }}>
-                            Code expires in 10 minutes.
-                        </Text>
+
                     </Section>
 
                     <Section style={{ ...footer, borderTop: `1px solid ${borderColor}` }}>

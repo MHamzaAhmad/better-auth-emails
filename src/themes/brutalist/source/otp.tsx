@@ -74,9 +74,7 @@ export const OtpEmail = ({
                             </Text>
                         </Section>
 
-                        <Text style={{ ...hint, color: textColor, border: `1px solid ${borderColor}`, padding: '12px' }}>
-                            CODE DIES IN 10 MIN.
-                        </Text>
+
                     </Section>
 
                     <Section style={{ ...footer, borderTop: `2px solid ${borderColor}` }}>
