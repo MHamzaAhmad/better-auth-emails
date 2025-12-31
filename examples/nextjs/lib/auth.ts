@@ -2,23 +2,20 @@ import { betterAuth } from 'better-auth';
 import { createEmails } from 'better-auth-emails';
 import Database from 'better-sqlite3';
 
-const db = new Database('local.db');
+const db = new Database('local.sqlite');
 
 // Configure emails once
 export const emails = createEmails({
     provider: 'resend',
     apiKey: process.env.RESEND_API_KEY!,
-    from: 'onboarding@resend.dev',
+    from: 'hamza@no-reply.pagereport.app',
     appName: 'Next.js Example',
     theme: 'modern',
 });
 
 // Use with Better Auth - direct passthrough!
 export const auth = betterAuth({
-    database: {
-        db: db,
-        provider: 'sqlite'
-    },
+    database: db, // Better Auth auto-detects better-sqlite3
     emailAndPassword: {
         enabled: true,
         requireEmailVerification: true

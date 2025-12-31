@@ -1,33 +1,47 @@
 import type { Resend } from 'resend';
-import type { EmailProvider, EmailMessage, SendResult } from './base';
+import type { ProviderConfig, EmailProvider, EmailMessage, SendResult } from './index';
 
 /**
  * Resend email provider implementation
- * @see https://resend.com/docs
+ * 
+ * Uses lazy loading - resend package is only imported when send() is called.
+ * This allows users who don't use Resend to skip installing it.
  */
-export interface ResendConfig {
-    apiKey: string;
-    from?: string;
-}
-
 export class ResendProvider implements EmailProvider {
-    readonly name = 'resend' as const;
-    private client: Resend;
+    readonly name = 'resend';
+    private client: Resend | null = null;
+    private apiKey: string;
     private defaultFrom: string;
 
-    constructor(config: ResendConfig) {
+    constructor(config: ProviderConfig) {
         if (!config.apiKey) {
             throw new Error('Resend API key is required');
         }
-        // Dynamic import check - Resend is a peer dependency
-        // eslint-disable-next-line @typescript-eslint/no-require-imports
-        const ResendClass = require('resend').Resend as typeof Resend;
-        this.client = new ResendClass(config.apiKey);
+        this.apiKey = config.apiKey;
         this.defaultFrom = config.from ?? 'noreply@example.com';
     }
 
+    /**
+     * Lazily initialize the Resend client
+     */
+    private async getClient(): Promise<Resend> {
+        if (!this.client) {
+            try {
+                const { Resend } = await import('resend');
+                this.client = new Resend(this.apiKey);
+            } catch {
+                throw new Error(
+                    'resend package is not installed. Run: npm install resend'
+                );
+            }
+        }
+        return this.client;
+    }
+
     async send(message: EmailMessage): Promise<SendResult> {
-        const result = await this.client.emails.send({
+        const client = await this.getClient();
+
+        const result = await client.emails.send({
             from: message.from ?? this.defaultFrom,
             to: Array.isArray(message.to) ? message.to : [message.to],
             subject: message.subject,
