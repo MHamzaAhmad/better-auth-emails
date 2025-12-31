@@ -16,7 +16,7 @@ interface MagicLinkEmailProps {
     url: string;
     userName?: string;
     appName: string;
-    expiresIn?: string;
+
     brandColor: string;
     buttonText: string;
     backgroundColor: string;
@@ -30,7 +30,7 @@ export const MagicLinkEmail = ({
     url = 'https://example.com/magic',
     userName = 'there',
     appName = 'MyApp',
-    expiresIn = '15 minutes',
+
     brandColor = '#6366f1',
     buttonText = '#ffffff',
     backgroundColor = '#ffffff',
@@ -75,7 +75,7 @@ export const MagicLinkEmail = ({
                         </Section>
 
                         <Text style={{ ...hint, color: secondaryTextColor }}>
-                            This link will expire in {expiresIn}. If you didn't request
+                            If you didn't request
                             this, you can safely ignore this email.
                         </Text>
 

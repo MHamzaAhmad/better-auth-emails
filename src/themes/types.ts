@@ -76,7 +76,6 @@ export interface MagicLinkEmailData {
     url: string;
     userName?: string;
     appName: string;
-    expiresIn?: string;
 }
 
 /**
