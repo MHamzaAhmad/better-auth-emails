@@ -6,7 +6,7 @@ import { renderMagicLinkEmail } from './templates/magic-link';
 import { renderOtpEmail } from './templates/otp';
 
 /**
- * Minimal theme module
+ * Cyber theme module
  */
 const theme: ThemeModule = {
     name,
