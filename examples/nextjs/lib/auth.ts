@@ -1,9 +1,19 @@
 import { betterAuth } from 'better-auth';
-import { getEmailConfig, emails } from 'better-auth-emails';
+import { createEmails } from 'better-auth-emails';
 import Database from 'better-sqlite3';
 
 const db = new Database('local.db');
 
+// Configure emails once
+export const emails = createEmails({
+    provider: 'resend',
+    apiKey: process.env.RESEND_API_KEY!,
+    from: 'onboarding@resend.dev',
+    appName: 'Next.js Example',
+    theme: 'modern',
+});
+
+// Use with Better Auth - direct passthrough!
 export const auth = betterAuth({
     database: {
         db: db,
@@ -11,25 +21,18 @@ export const auth = betterAuth({
     },
     emailAndPassword: {
         enabled: true,
-        // Config needed for email verification to work
         requireEmailVerification: true
     },
-    // Use the email plugin helper for options
-    ...getEmailConfig({
-        provider: 'resend',
-        apiKey: process.env.RESEND_API_KEY || 're_123', // Fallback for build
-        from: 'onboarding@resend.dev',
-        appName: 'Next.js Example',
-        theme: 'modern',
-    }),
-    plugins: [
-        // Add plugin for hooks (welcome emails)
-        emails({
-            provider: 'resend',
-            apiKey: process.env.RESEND_API_KEY || 're_123',
-            from: 'onboarding@resend.dev',
-            appName: 'Next.js Example',
-            sendWelcomeEmail: true
-        })
-    ]
+
+    // Direct passthrough - no wrappers needed!
+    emailVerification: {
+        sendVerificationEmail: emails.sendVerificationEmail,
+    },
+    sendResetPassword: emails.sendResetPassword,
+
+    // Plugins also work with direct passthrough
+    // plugins: [
+    //     magicLink({ sendMagicLink: emails.sendMagicLink }),
+    //     emailOTP({ sendVerificationOTP: emails.sendOTP }),
+    // ],
 });

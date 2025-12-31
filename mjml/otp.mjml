@@ -1,0 +1,35 @@
+<mj-section padding-left="{{sectionPadding}}px" padding-right="{{sectionPadding}}px">
+  <mj-column>
+    <mj-text color="{{foreground}}" font-size="16px" line-height="1.6">
+      Hi{{#if userName}} {{userName}}{{/if}},
+    </mj-text>
+
+    <mj-text color="{{foreground}}" font-size="16px" line-height="1.6">
+      {{#if type}}
+        {{#ifeq type "sign-in"}}
+          Use this code to sign in to {{appName}}:
+        {{else}}
+          {{#ifeq type "email-verification"}}
+            Use this code to verify your email for {{appName}}:
+          {{else}}
+            Use this code to reset your password for {{appName}}:
+          {{/ifeq}}
+        {{/ifeq}}
+      {{else}}
+        Your verification code for {{appName}} is:
+      {{/if}}
+    </mj-text>
+
+    <mj-text align="center" font-size="32px" font-weight="bold" color="{{primary}}" padding="20px 0" letter-spacing="8px" font-family="monospace">
+      {{otp}}
+    </mj-text>
+
+    <mj-text color="{{mutedForeground}}" font-size="14px" line-height="1.6">
+      This code expires in 10 minutes.
+    </mj-text>
+
+    <mj-text color="{{mutedForeground}}" font-size="14px" line-height="1.6">
+      If you didn't request this code, you can safely ignore this email.
+    </mj-text>
+  </mj-column>
+</mj-section>

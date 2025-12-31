@@ -38,6 +38,10 @@ const TEMPLATES = {
         variables: ['url', 'userName', 'appName', 'expiresIn'] as const,
         defaults: { userName: 'there', expiresIn: '15 minutes' },
     },
+    otp: {
+        variables: ['otp', 'type', 'userName', 'appName'] as const,
+        defaults: { userName: 'there', type: 'email-verification' },
+    },
 } as const;
 
 /**
@@ -184,6 +188,11 @@ export {
   renderMagicLinkEmail,
   type MagicLinkEmailData,
 } from './magic-link';
+
+export {
+  renderOtpEmail,
+  type OtpEmailData,
+} from './otp';
 
 export type { TemplateData } from './types';
 `;

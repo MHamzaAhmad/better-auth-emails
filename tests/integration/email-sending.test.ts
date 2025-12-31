@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeAll } from 'vitest';
-import { createEmailSender } from '../../src';
+import { createEmails } from '../../src';
 import dotenv from 'dotenv';
 
 // Load environment variables
@@ -15,33 +15,26 @@ describe('Integration: Email Sending', () => {
         return;
     }
 
-    const sender = createEmailSender({
+    const emails = createEmails({
         provider: 'resend',
         apiKey: RESEND_API_KEY,
-        from: 'onboarding@resend.dev', // Default Resend test domain
-        appName: 'Integration Test App',
+        from: 'onboarding@resend.dev',
+        appName: 'Integration Test',
         theme: 'modern'
     });
 
     it('should send verification email', async () => {
-        const result = await sender.sendVerification({
-            to: TEST_EMAIL!,
-            url: 'https://example.com/verify?token=123',
-            userName: 'Test User'
+        await emails.sendVerificationEmail({
+            user: { email: TEST_EMAIL!, name: 'Test User' },
+            url: 'https://example.com/verify?token=123'
         });
-
-        expect(result).toHaveProperty('id');
-        console.log('Verification email sent:', result.id);
     });
 
-    it('should send welcome email', async () => {
-        const result = await sender.sendWelcome({
-            to: TEST_EMAIL!,
-            userName: 'Test User',
-            ctaUrl: 'https://example.com/dashboard'
+    it('should send OTP email', async () => {
+        await emails.sendOTP({
+            email: TEST_EMAIL!,
+            otp: '123456',
+            type: 'sign-in'
         });
-
-        expect(result).toHaveProperty('id');
-        console.log('Welcome email sent:', result.id);
     });
 });

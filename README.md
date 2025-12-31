@@ -1,155 +1,107 @@
-# better-auth-emails
+# Better Auth Emails
 
-A lightweight, customizable email plugin for [Better Auth](https://better-auth.com) with pre-compiled MJML templates and theme support.
+A lightweight, framework-agnostic email plugin for [Better Auth](https://github.com/better-auth/better-auth) with pre-compiled MJML templates and theme support.
 
 ## Features
 
-- 🚀 **Framework Agnostic** - Works with Node.js, Svelte, Vue, React, or any framework
-- 🎨 **Customizable Themes** - Built-in "minimal" and "modern" themes with color overrides
-- 📧 **Multiple Email Types** - Verification, password reset, welcome, and magic link emails
-- 🔌 **Provider Factory** - Start with Resend, easily add more providers
-- ⚡ **Lightweight** - Pre-compiled MJML templates, no runtime dependencies
-- 🔒 **Type-Safe** - Full TypeScript support
+- 🚀 **Simple API** - Configure once, use everywhere with direct passthrough
+- 📧 **All Email Types** - Verification, Password Reset, Magic Link, OTP
+- 🎨 **Theming** - Built-in `minimal` and `modern` themes
+- ⚡ **Lightweight** - ~36KB, no runtime dependencies
+- 🔒 **Type-safe** - Full TypeScript support
 
 ## Installation
 
 ```bash
-pnpm add better-auth-emails resend
-# or
 npm install better-auth-emails resend
 ```
 
 ## Quick Start
 
-```typescript
+```ts
+import { createEmails } from 'better-auth-emails';
 import { betterAuth } from 'better-auth';
-import { getEmailConfig, createEmailSender } from 'better-auth-emails';
+import { magicLink, emailOTP } from 'better-auth/plugins';
 
-const emailOptions = {
-  provider: 'resend' as const,
-  apiKey: process.env.RESEND_API_KEY!,
-  from: 'hello@myapp.com',
-  theme: 'modern' as const,
-  appName: 'My App',
-};
-
-export const auth = betterAuth({
-  // Spread email config for verification and reset emails
-  ...getEmailConfig(emailOptions),
-  
-  // Other Better Auth config...
-});
-
-// For manual email sending (e.g., welcome emails in custom hooks)
-export const emailSender = createEmailSender(emailOptions);
-```
-
-## API
-
-### `getEmailConfig(options)`
-
-Returns an object that can be spread into your `betterAuth()` options. Provides:
-- `emailVerification.sendVerificationEmail`
-- `sendResetPassword`
-
-### `createEmailSender(options)`
-
-Creates an email sender for manual use:
-
-```typescript
-const sender = createEmailSender(options);
-
-// Send verification email
-await sender.sendVerification({
-  to: 'user@example.com',
-  url: 'https://myapp.com/verify?token=...',
-  userName: 'John',
-});
-
-// Send password reset
-await sender.sendResetPassword({
-  to: 'user@example.com',
-  url: 'https://myapp.com/reset?token=...',
-});
-
-// Send welcome email
-await sender.sendWelcome({
-  to: 'user@example.com',
-  userName: 'John',
-  ctaUrl: 'https://myapp.com/dashboard',
-  ctaText: 'Get Started',
-});
-
-// Send magic link
-await sender.sendMagicLink({
-  to: 'user@example.com',
-  url: 'https://myapp.com/auth?token=...',
-});
-```
-
-### `emails(options)`
-
-Better Auth plugin for hooks (for advanced use cases).
-
-## Configuration Options
-
-```typescript
-interface EmailsOptions {
-  // Required
-  provider: 'resend';
-  apiKey: string;
-  
-  // Optional
-  from?: string;           // Default: 'noreply@example.com'
-  appName?: string;        // Default: 'Your App'
-  theme?: 'minimal' | 'modern';
-  colors?: Partial<ThemeColors>;
-  
-  // Email type toggles
-  sendVerificationEmail?: boolean;   // Default: true
-  sendResetPasswordEmail?: boolean;  // Default: true
-  sendWelcomeEmail?: boolean;        // Default: false
-  sendMagicLinkEmail?: boolean;      // Default: true
-}
-```
-
-## Theme Colors
-
-```typescript
-const customColors = {
-  primary: '#8b5cf6',           // Buttons, links
-  primaryForeground: '#ffffff',
-  background: '#ffffff',
-  foreground: '#0f172a',
-  muted: '#f1f5f9',
-  mutedForeground: '#64748b',
-  border: '#e2e8f0',
-  // ...and more
-};
-
-const emailOptions = {
+// 1. Configure once
+const emails = createEmails({
   provider: 'resend',
   apiKey: process.env.RESEND_API_KEY!,
-  colors: customColors,
-};
+  from: 'hello@myapp.com',
+  appName: 'MyApp',
+  theme: 'modern', // or 'minimal'
+});
+
+// 2. Use with Better Auth - direct passthrough!
+export const auth = betterAuth({
+  // Email verification
+  emailVerification: {
+    sendVerificationEmail: emails.sendVerificationEmail,
+  },
+  
+  // Password reset
+  sendResetPassword: emails.sendResetPassword,
+  
+  plugins: [
+    // Magic link
+    magicLink({
+      sendMagicLink: emails.sendMagicLink,
+    }),
+    
+    // OTP codes
+    emailOTP({
+      sendVerificationOTP: emails.sendOTP,
+    }),
+  ],
+});
 ```
 
-## Adding More Providers
+## API Reference
 
-The plugin uses a factory pattern. To add a new provider:
+### `createEmails(config)`
 
-1. Create a class implementing `EmailProvider`
-2. Add it to the factory in `src/providers/index.ts`
+Creates an email sender instance.
 
-Contributions welcome for SendGrid, Mailgun, and more!
+```ts
+const emails = createEmails({
+  provider: 'resend',        // Email provider
+  apiKey: 'your-api-key',    // Provider API key
+  from: 'hello@example.com', // Default from address
+  appName: 'MyApp',          // Your app name (shown in emails)
+  theme: 'modern',           // Optional: 'minimal' | 'modern'
+  colors: {                  // Optional: custom colors
+    primary: '#6366f1',
+  },
+});
+```
 
-## Development
+### Email Functions
 
-```bash
-pnpm install
-pnpm build:templates  # Compile MJML to TypeScript
-pnpm build           # Build the package
-pnpm test            # Run tests
+| Function | Signature | Use Case |
+|----------|-----------|----------|
+| `sendVerificationEmail` | `({ user, url }) => Promise<void>` | Email verification links |
+| `sendResetPassword` | `({ user, url }) => Promise<void>` | Password reset links |
+| `sendMagicLink` | `({ email, url }) => Promise<void>` | Passwordless login |
+| `sendOTP` | `({ email, otp, type }) => Promise<void>` | One-time passwords |
+
+## Themes
+
+Built-in themes:
+
+- **minimal** - Clean, professional design
+- **modern** - Bold, contemporary design
+
+Custom colors:
+
+```ts
+const emails = createEmails({
+  // ...
+  colors: {
+    primary: '#6366f1',
+    background: '#ffffff',
+    foreground: '#0f172a',
+  },
+});
 ```
 
 ## License

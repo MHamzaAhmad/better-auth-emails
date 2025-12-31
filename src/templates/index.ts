@@ -18,4 +18,9 @@ export {
   type MagicLinkEmailData,
 } from './magic-link';
 
+export {
+  renderOtpEmail,
+  type OtpEmailData,
+} from './otp';
+
 export type { TemplateData } from './types';

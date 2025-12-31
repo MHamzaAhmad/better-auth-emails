@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { emails, getEmailConfig, createEmailSender } from './plugin';
+import { createEmails } from './plugin';
 
 // Mock provider factory
 const mockSend = vi.fn().mockResolvedValue({ id: 'test_id' });
@@ -9,7 +9,7 @@ vi.mock('./providers', () => ({
     }))
 }));
 
-describe('Plugin Core', () => {
+describe('createEmails', () => {
     const config = {
         provider: 'resend' as const,
         apiKey: 'test_key',
@@ -21,42 +21,25 @@ describe('Plugin Core', () => {
         vi.clearAllMocks();
     });
 
-    describe('emails()', () => {
-        it('should return plugin definition', () => {
-            const plugin = emails(config);
-            expect(plugin.id).toBe('better-auth-emails');
-            expect(plugin.hooks).toBeDefined();
-            expect(plugin.hooks?.after).toBeDefined();
-        });
+    it('should create emails instance with all functions', () => {
+        const emails = createEmails(config);
 
-        it('should enable hooks by default', () => {
-            // Welcome email is false by default
-            const plugin = emails(config);
-            expect(plugin.hooks?.after?.length).toBe(0);
-
-            // Enable welcome email
-            const enabled = emails({ ...config, sendWelcomeEmail: true });
-            expect(enabled.hooks?.after?.length).toBe(1);
-        });
+        expect(emails.sendVerificationEmail).toBeDefined();
+        expect(emails.sendResetPassword).toBeDefined();
+        expect(emails.sendMagicLink).toBeDefined();
+        expect(emails.sendOTP).toBeDefined();
+        expect(emails.provider).toBeDefined();
+        expect(emails.theme).toBeDefined();
     });
 
-    describe('getEmailConfig()', () => {
-        it('should return email verification config', () => {
-            const options = getEmailConfig(config);
-            expect(options.emailVerification).toBeDefined();
-            expect(options.emailVerification?.sendVerificationEmail).toBeInstanceOf(Function);
-            expect(options.emailVerification?.sendOnSignUp).toBe(true);
-        });
+    describe('sendVerificationEmail', () => {
+        it('should match Better Auth signature and send email', async () => {
+            const emails = createEmails(config);
 
-        it('should call provider when sending verification', async () => {
-            const options = getEmailConfig(config);
-            const sendFn = options.emailVerification?.sendVerificationEmail;
-
-            if (!sendFn) throw new Error('Send function not defined');
-
-            await sendFn({
+            // Direct passthrough signature
+            await emails.sendVerificationEmail({
                 user: { email: 'user@example.com', name: 'User' },
-                url: 'https://verify.com'
+                url: 'https://verify.com/token'
             });
 
             expect(mockSend).toHaveBeenCalledWith(expect.objectContaining({
@@ -66,24 +49,65 @@ describe('Plugin Core', () => {
         });
     });
 
-    describe('createEmailSender()', () => {
-        it('should return sender methods', () => {
-            const sender = createEmailSender(config);
-            expect(sender.sendVerification).toBeDefined();
-            expect(sender.sendResetPassword).toBeDefined();
-            expect(sender.sendWelcome).toBeDefined();
-        });
+    describe('sendResetPassword', () => {
+        it('should match Better Auth signature and send email', async () => {
+            const emails = createEmails(config);
 
-        it('should send welcome email', async () => {
-            const sender = createEmailSender(config);
-            await sender.sendWelcome({
-                to: 'user@example.com',
-                userName: 'User'
+            await emails.sendResetPassword({
+                user: { email: 'user@example.com', name: 'User' },
+                url: 'https://reset.com/token'
             });
 
             expect(mockSend).toHaveBeenCalledWith(expect.objectContaining({
                 to: 'user@example.com',
-                subject: expect.stringContaining('Welcome')
+                subject: expect.stringContaining('Reset')
+            }));
+        });
+    });
+
+    describe('sendMagicLink', () => {
+        it('should match magicLink plugin signature and send email', async () => {
+            const emails = createEmails(config);
+
+            await emails.sendMagicLink({
+                email: 'user@example.com',
+                url: 'https://magic.com/token'
+            });
+
+            expect(mockSend).toHaveBeenCalledWith(expect.objectContaining({
+                to: 'user@example.com',
+                subject: expect.stringContaining('Sign in')
+            }));
+        });
+    });
+
+    describe('sendOTP', () => {
+        it('should match emailOTP plugin signature and send email', async () => {
+            const emails = createEmails(config);
+
+            await emails.sendOTP({
+                email: 'user@example.com',
+                otp: '123456',
+                type: 'sign-in'
+            });
+
+            expect(mockSend).toHaveBeenCalledWith(expect.objectContaining({
+                to: 'user@example.com',
+                subject: expect.stringContaining('sign-in code')
+            }));
+        });
+
+        it('should handle different OTP types', async () => {
+            const emails = createEmails(config);
+
+            await emails.sendOTP({
+                email: 'user@example.com',
+                otp: '654321',
+                type: 'email-verification'
+            });
+
+            expect(mockSend).toHaveBeenCalledWith(expect.objectContaining({
+                subject: expect.stringContaining('verification code')
             }));
         });
     });

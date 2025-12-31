@@ -1,6 +1,6 @@
-// ─── Main Plugin ─────────────────────────────────────────────────────────────
-export { emails, getEmailConfig, createEmailSender } from './plugin';
-export type { EmailsOptions, ResolvedEmailsConfig } from './types';
+// ─── Main API ────────────────────────────────────────────────────────────────
+export { createEmails } from './plugin';
+export type { EmailsConfig, Emails } from './plugin';
 
 // ─── Providers ───────────────────────────────────────────────────────────────
 export {
@@ -28,14 +28,16 @@ export {
     type HeaderStyle,
 } from './themes';
 
-// ─── Templates ───────────────────────────────────────────────────────────────
+// ─── Templates (for advanced usage) ──────────────────────────────────────────
 export {
     renderVerificationEmail,
     renderResetPasswordEmail,
     renderWelcomeEmail,
     renderMagicLinkEmail,
+    renderOtpEmail,
     type VerificationEmailData,
     type ResetPasswordEmailData,
     type WelcomeEmailData,
     type MagicLinkEmailData,
+    type OtpEmailData,
 } from './templates';
