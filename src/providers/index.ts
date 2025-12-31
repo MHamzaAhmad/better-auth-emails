@@ -33,7 +33,7 @@ export function createProvider(
 ): EmailProvider {
     switch (type) {
         case 'resend':
-            return new ResendProvider(config.apiKey, config.from);
+            return new ResendProvider(config);
 
         default:
             // Exhaustive check - TypeScript will error if we miss a provider

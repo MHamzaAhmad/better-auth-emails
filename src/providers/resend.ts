@@ -5,17 +5,25 @@ import type { EmailProvider, EmailMessage, SendResult } from './base';
  * Resend email provider implementation
  * @see https://resend.com/docs
  */
+export interface ResendConfig {
+    apiKey: string;
+    from?: string;
+}
+
 export class ResendProvider implements EmailProvider {
     readonly name = 'resend' as const;
     private client: Resend;
     private defaultFrom: string;
 
-    constructor(apiKey: string, defaultFrom?: string) {
+    constructor(config: ResendConfig) {
+        if (!config.apiKey) {
+            throw new Error('Resend API key is required');
+        }
         // Dynamic import check - Resend is a peer dependency
         // eslint-disable-next-line @typescript-eslint/no-require-imports
         const ResendClass = require('resend').Resend as typeof Resend;
-        this.client = new ResendClass(apiKey);
-        this.defaultFrom = defaultFrom ?? 'noreply@example.com';
+        this.client = new ResendClass(config.apiKey);
+        this.defaultFrom = config.from ?? 'noreply@example.com';
     }
 
     async send(message: EmailMessage): Promise<SendResult> {
