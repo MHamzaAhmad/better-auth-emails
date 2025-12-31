@@ -10,11 +10,11 @@ export const name = 'modern';
  * Default colors for modern theme - vibrant purple palette
  */
 export const defaultColors: ThemeColors = {
-    primary: '#8b5cf6',
-    primaryForeground: '#ffffff',
-    background: '#fafafa',
-    foreground: '#18181b',
-    muted: '#f4f4f5',
-    mutedForeground: '#71717a',
-    border: '#e4e4e7',
+    brandColor: '#8b5cf6',
+    buttonText: '#ffffff',
+    backgroundColor: '#fafafa',
+    textColor: '#18181b',
+    secondaryBackground: '#f4f4f5',
+    secondaryTextColor: '#71717a',
+    borderColor: '#e4e4e7',
 };

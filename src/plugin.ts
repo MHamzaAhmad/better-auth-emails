@@ -1,5 +1,5 @@
 import { createProvider } from './providers';
-import { getTheme, mergeColors } from './themes';
+import { loadTheme, mergeColors } from './themes';
 import type { ThemeModule, ThemeType, ThemeColors } from './themes';
 import type { EmailProvider } from './providers';
 
@@ -65,8 +65,11 @@ export interface Emails {
     /** Access to the underlying provider */
     provider: EmailProvider;
 
-    /** Access to the theme */
-    theme: ThemeModule;
+    /** 
+     * Get the loaded theme (lazy loads on first access)
+     * @returns Promise resolving to the theme module
+     */
+    getTheme: () => Promise<ThemeModule>;
 }
 
 /**
@@ -101,15 +104,26 @@ export interface Emails {
  * ```
  */
 export function createEmails(config: EmailsConfig): Emails {
-    const theme = getTheme(config.theme ?? 'clean');
-    const colors = mergeColors(theme.defaultColors, config.colors);
     const provider = createProvider(config.provider, {
         apiKey: config.apiKey,
         from: config.from,
     });
 
+    // Lazy theme loading - only loads when first email is sent
+    let cachedTheme: ThemeModule | null = null;
+    let cachedColors: ThemeColors | null = null;
+
+    const getThemeAndColors = async (): Promise<{ theme: ThemeModule; colors: ThemeColors }> => {
+        if (!cachedTheme) {
+            cachedTheme = await loadTheme(config.theme ?? 'clean');
+            cachedColors = mergeColors(cachedTheme.defaultColors, config.colors);
+        }
+        return { theme: cachedTheme, colors: cachedColors! };
+    };
+
     return {
         sendVerificationEmail: async ({ user, url }) => {
+            const { theme, colors } = await getThemeAndColors();
             const html = theme.renderVerificationEmail(
                 {
                     url,
@@ -127,6 +141,7 @@ export function createEmails(config: EmailsConfig): Emails {
         },
 
         sendResetPassword: async ({ user, url }) => {
+            const { theme, colors } = await getThemeAndColors();
             const html = theme.renderResetPasswordEmail(
                 {
                     url,
@@ -144,6 +159,7 @@ export function createEmails(config: EmailsConfig): Emails {
         },
 
         sendMagicLink: async ({ email, url }) => {
+            const { theme, colors } = await getThemeAndColors();
             const html = theme.renderMagicLinkEmail(
                 {
                     url,
@@ -160,6 +176,7 @@ export function createEmails(config: EmailsConfig): Emails {
         },
 
         sendOTP: async ({ email, otp, type }) => {
+            const { theme, colors } = await getThemeAndColors();
             const html = theme.renderOtpEmail(
                 {
                     otp,
@@ -183,6 +200,10 @@ export function createEmails(config: EmailsConfig): Emails {
         },
 
         provider,
-        theme,
+        getTheme: async () => {
+            const { theme } = await getThemeAndColors();
+            return theme;
+        },
     };
 }
+

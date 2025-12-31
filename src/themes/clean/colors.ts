@@ -10,11 +10,11 @@ export const name = 'clean';
  * Default colors for minimal theme - clean indigo palette
  */
 export const defaultColors: ThemeColors = {
-    primary: '#6366f1',
-    primaryForeground: '#ffffff',
-    background: '#ffffff',
-    foreground: '#0f172a',
-    muted: '#f1f5f9',
-    mutedForeground: '#64748b',
-    border: '#e2e8f0',
+    brandColor: '#6366f1',
+    buttonText: '#ffffff',
+    backgroundColor: '#ffffff',
+    textColor: '#0f172a',
+    secondaryBackground: '#f1f5f9',
+    secondaryTextColor: '#64748b',
+    borderColor: '#e2e8f0',
 };

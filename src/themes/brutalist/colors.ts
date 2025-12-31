@@ -10,11 +10,11 @@ export const name = 'brutalist';
  * Default colors for brutalist theme - Neo-brutalism
  */
 export const defaultColors: ThemeColors = {
-    primary: '#000000', // Black buttons
-    primaryForeground: '#ffffff',
-    background: '#ffffff', // Or maybe a soft pastel yellow/pink if we wanted, but white is safer base
-    foreground: '#000000',
-    muted: '#f0f0f0',
-    mutedForeground: '#333333',
-    border: '#000000', // Black borders
+    brandColor: '#000000',
+    buttonText: '#ffffff',
+    backgroundColor: '#ffffff',
+    textColor: '#000000',
+    secondaryBackground: '#e0e0e0', // Light gray for brutalist shadows
+    secondaryTextColor: '#404040',
+    borderColor: '#000000', // Hard black borders
 };

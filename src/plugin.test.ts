@@ -29,7 +29,7 @@ describe('createEmails', () => {
         expect(emails.sendMagicLink).toBeDefined();
         expect(emails.sendOTP).toBeDefined();
         expect(emails.provider).toBeDefined();
-        expect(emails.theme).toBeDefined();
+        expect(emails.getTheme).toBeDefined();
     });
 
     describe('sendVerificationEmail', () => {

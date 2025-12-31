@@ -10,7 +10,16 @@ export const emails = createEmails({
     apiKey: process.env.RESEND_API_KEY!,
     from: 'hamza@no-reply.pagereport.app',
     appName: 'Next.js Example',
-    theme: 'modern',
+    theme: "cyber",
+    colors: {
+        brandColor: "#f44336",
+        buttonText: "#05d265ff",
+        backgroundColor: "#2e0101ff",
+        textColor: "#dd189bff",
+        secondaryBackground: "#2e0101ff",
+        secondaryTextColor: "#dd189bff",
+        borderColor: "#2e0101ff",
+    }
 });
 
 // Use with Better Auth - direct passthrough!

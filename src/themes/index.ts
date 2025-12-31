@@ -10,54 +10,62 @@ export type {
 
 import type { ThemeColors, ThemeModule, ThemeType } from './types';
 
-import cleanTheme from './clean/index';
-import modernTheme from './modern/index';
-import simpleTheme from './simple/index';
-import classicTheme from './classic/index';
-import elegantTheme from './elegant/index';
-import brutalistTheme from './brutalist/index';
-import cyberTheme from './cyber/index';
+// Theme cache for sync access after initial load
+const themeCache = new Map<ThemeType, ThemeModule>();
 
 /**
  * Async theme loader (RSC/Next.js compatible)
  * Only loads the selected theme, keeping bundle size small
  */
 export async function loadTheme(type: ThemeType): Promise<ThemeModule> {
+    // Check cache first
+    const cached = themeCache.get(type);
+    if (cached) return cached;
+
+    let theme: ThemeModule;
     switch (type) {
         case 'clean':
-            return (await import('./clean/index')).default;
+            theme = (await import('./clean/index')).default;
+            break;
         case 'modern':
-            return (await import('./modern/index')).default;
+            theme = (await import('./modern/index')).default;
+            break;
         case 'simple':
-            return (await import('./simple/index')).default;
+            theme = (await import('./simple/index')).default;
+            break;
         case 'classic':
-            return (await import('./classic/index')).default;
+            theme = (await import('./classic/index')).default;
+            break;
         case 'elegant':
-            return (await import('./elegant/index')).default;
+            theme = (await import('./elegant/index')).default;
+            break;
         case 'brutalist':
-            return (await import('./brutalist/index')).default;
+            theme = (await import('./brutalist/index')).default;
+            break;
         case 'cyber':
-            return (await import('./cyber/index')).default;
+            theme = (await import('./cyber/index')).default;
+            break;
         default:
             throw new Error(`Unknown theme: ${type}`);
     }
+
+    themeCache.set(type, theme);
+    return theme;
 }
 
 /**
- * Sync theme getter
- * Note: This imports all themes, use loadTheme() for better tree-shaking
+ * @deprecated Use loadTheme() instead for better tree-shaking.
+ * Sync theme getter - requires theme to be pre-loaded via loadTheme()
+ * Throws if theme hasn't been loaded yet.
  */
 export function getTheme(type: ThemeType): ThemeModule {
-    const themes: Record<ThemeType, ThemeModule> = {
-        clean: cleanTheme,
-        modern: modernTheme,
-        simple: simpleTheme,
-        classic: classicTheme,
-        elegant: elegantTheme,
-        brutalist: brutalistTheme,
-        cyber: cyberTheme,
-    };
-    return themes[type];
+    const cached = themeCache.get(type);
+    if (!cached) {
+        throw new Error(
+            `Theme "${type}" not loaded. Call await loadTheme("${type}") first, or use loadTheme() directly.`
+        );
+    }
+    return cached;
 }
 
 /**

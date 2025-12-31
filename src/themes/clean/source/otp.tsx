@@ -15,13 +15,13 @@ interface OtpEmailProps {
     type: 'sign-in' | 'email-verification' | 'forget-password';
     userName?: string;
     appName: string;
-    primary: string;
-    primaryForeground: string;
-    background: string;
-    foreground: string;
-    muted: string;
-    mutedForeground: string;
-    border: string;
+    brandColor: string;
+    buttonText: string;
+    backgroundColor: string;
+    textColor: string;
+    secondaryBackground: string;
+    secondaryTextColor: string;
+    borderColor: string;
 }
 
 const typeMessages = {
@@ -35,13 +35,13 @@ export const OtpEmail = ({
     type = 'email-verification',
     userName = 'there',
     appName = 'MyApp',
-    primary = '#6366f1',
-    primaryForeground = '#ffffff',
-    background = '#ffffff',
-    foreground = '#0f172a',
-    muted = '#f1f5f9',
-    mutedForeground = '#64748b',
-    border = '#e2e8f0',
+    brandColor = '#6366f1',
+    buttonText = '#ffffff',
+    backgroundColor = '#ffffff',
+    textColor = '#0f172a',
+    secondaryBackground = '#f1f5f9',
+    secondaryTextColor = '#64748b',
+    borderColor = '#e2e8f0',
 }: OtpEmailProps) => {
     const previewText = `Your verification code for ${appName}`;
 
@@ -49,34 +49,35 @@ export const OtpEmail = ({
         <Html>
             <Head />
             <Preview>{previewText}</Preview>
-            <Body style={{ ...main, backgroundColor: background, color: foreground }}>
-                <Container style={{ ...container }}>
-                    <Section style={header}>
-                        <Text style={{ ...logo, color: foreground }}>{appName}</Text>
+            <Body style={{ ...main, backgroundColor: backgroundColor }}>
+                <Container style={container}>
+                    <Section style={{ ...header, borderBottom: `1px solid ${borderColor}` }}>
+                        <Text style={{ ...logo, color: textColor }}>{appName}</Text>
                     </Section>
 
+                    {/* Content */}
                     <Section style={content}>
-                        <Text style={{ ...paragraph, color: foreground }}>
+                        <Text style={{ ...paragraph, color: textColor }}>
                             Hi {userName},
                         </Text>
-                        <Text style={{ ...paragraph, color: foreground }}>
-                            Here is the one-time code to {typeMessages[type]}:
+                        <Text style={{ ...paragraph, color: textColor }}>
+                            Use the following code to {typeMessages[type]}:
                         </Text>
 
                         <Section style={codeContainer}>
-                            <Text style={{ ...code, color: foreground, backgroundColor: muted }}>
+                            <Text style={{ ...code, color: textColor, backgroundColor: secondaryBackground }}>
                                 {otp}
                             </Text>
                         </Section>
 
-                        <Text style={{ ...hint, color: mutedForeground }}>
-                            The code expires in 10 minutes. If you didn't request this,
-                            you can ignore this message.
+                        <Text style={{ ...hint, color: secondaryTextColor }}>
+                            This code will expire in 10 minutes. If you didn't request
+                            this, you can safely ignore this email.
                         </Text>
                     </Section>
 
-                    <Section style={{ ...footer, borderColor: border }}>
-                        <Text style={{ ...footerText, color: mutedForeground }}>
+                    <Section style={{ ...footer, backgroundColor: secondaryBackground }}>
+                        <Text style={{ ...footerText, color: secondaryTextColor }}>
                             © {new Date().getFullYear()} {appName}. All rights reserved.
                         </Text>
                     </Section>

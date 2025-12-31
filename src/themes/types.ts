@@ -3,20 +3,51 @@
  * Replaces the loose Record<string, string> type
  */
 export interface ThemeColors {
-    /** Primary brand color (buttons, links) */
-    primary: string;
-    /** Text color on primary background */
-    primaryForeground: string;
-    /** Main background color */
-    background: string;
-    /** Main text color */
-    foreground: string;
-    /** Muted/secondary background */
-    muted: string;
-    /** Text on muted background */
-    mutedForeground: string;
-    /** Border color */
-    border: string;
+    /**
+     * Primary brand color.
+     * Used for main actions (buttons) and key accents.
+     * @example '#000000', '#6366f1'
+     */
+    brandColor: string;
+
+    /**
+     * Text color displayed on top of the brand color.
+     * Used for button text to ensure readability.
+     * @example '#ffffff'
+     */
+    buttonText: string;
+
+    /**
+     * General background color of the email.
+     * @example '#ffffff', '#fdfbf7'
+     */
+    backgroundColor: string;
+
+    /**
+     * Primary text color for headings and body content.
+     * @example '#1a1a1a', '#334155'
+     */
+    textColor: string;
+
+    /**
+     * Secondary or muted background color.
+     * Used for cards, panels, or footer backgrounds.
+     * @example '#f4f4f5', '#f0ede6'
+     */
+    secondaryBackground: string;
+
+    /**
+     * Secondary text color.
+     * Used for hints, footers, and less important text.
+     * @example '#71717a', '#666666'
+     */
+    secondaryTextColor: string;
+
+    /**
+     * Border color for dividers, inputs, and cards.
+     * @example '#e4e4e7', '#dcd8d0'
+     */
+    borderColor: string;
 }
 
 /**

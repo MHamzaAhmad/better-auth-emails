@@ -18,13 +18,13 @@ interface ResetPasswordEmailProps {
     userName?: string;
     appName: string;
     expiresIn?: string;
-    primary: string;
-    primaryForeground: string;
-    background: string;
-    foreground: string;
-    muted: string;
-    mutedForeground: string;
-    border: string;
+    brandColor: string;
+    buttonText: string;
+    backgroundColor: string;
+    textColor: string;
+    secondaryBackground: string;
+    secondaryTextColor: string;
+    borderColor: string;
 }
 
 export const ResetPasswordEmail = ({
@@ -32,13 +32,13 @@ export const ResetPasswordEmail = ({
     userName = 'there',
     appName = 'MyApp',
     expiresIn = '1 hour',
-    primary = '#6366f1',
-    primaryForeground = '#ffffff',
-    background = '#ffffff',
-    foreground = '#0f172a',
-    muted = '#f1f5f9',
-    mutedForeground = '#64748b',
-    border = '#e2e8f0',
+    brandColor = '#000000',
+    buttonText = '#ffffff',
+    backgroundColor = '#ffffff',
+    textColor = '#000000',
+    secondaryBackground = '#e0e0e0',
+    secondaryTextColor = '#404040',
+    borderColor = '#000000',
 }: ResetPasswordEmailProps) => {
     const previewText = `Reset your password for ${appName}`;
 
@@ -46,52 +46,54 @@ export const ResetPasswordEmail = ({
         <Html>
             <Head />
             <Preview>{previewText}</Preview>
-            <Body style={{ ...main, backgroundColor: muted }}>
-                <Container style={container}>
-                    <Section style={header}>
-                        <Text style={{ ...logo, color: foreground }}>{appName}</Text>
+            <Body style={{ ...main, backgroundColor: secondaryBackground }}>
+                <Container style={{
+                    ...container,
+                    backgroundColor: backgroundColor,
+                    borderColor: borderColor,
+                    boxShadow: `4px 4px 0 0 ${borderColor}`
+                }}>
+                    <Section style={{ ...header, borderBottom: `2px solid ${borderColor}` }}>
+                        <Text style={{ ...logo, color: textColor }}>{appName}</Text>
                     </Section>
 
-                    <Hr style={{ ...hr, borderColor: border }} />
-
                     <Section style={content}>
-                        <Text style={{ ...paragraph, color: foreground }}>
+                        <Text style={{ ...paragraph, color: textColor }}>
                             Hi {userName},
                         </Text>
-                        <Text style={{ ...paragraph, color: foreground }}>
-                            We received a request to reset your password. Click the button
-                            below to choose a new password.
+                        <Text style={{ ...paragraph, color: textColor }}>
+                            FORGOT YOUR PASSWORD? WEAK. RESET IT.
                         </Text>
 
                         <Section style={buttonContainer}>
                             <Button
                                 style={{
                                     ...button,
-                                    backgroundColor: primary,
-                                    color: primaryForeground,
+                                    backgroundColor: brandColor,
+                                    color: buttonText,
+                                    boxShadow: `4px 4px 0 0 ${secondaryTextColor}`
                                 }}
                                 href={url}
                             >
-                                Reset Password
+                                RESET PASSWORD
                             </Button>
                         </Section>
 
-                        <Text style={{ ...hint, color: mutedForeground }}>
-                            This link will expire in {expiresIn}. If you didn't request a
-                            password reset, you can safely ignore this email.
+                        <Text style={{ ...hint, color: textColor, border: `1px solid ${borderColor}`, padding: '12px' }}>
+                            LINK DIES IN: {expiresIn}
                         </Text>
 
-                        <Text style={{ ...hint, color: mutedForeground }}>
-                            If the button doesn't work, copy and paste this link:
+                        <Text style={{ ...hint, color: textColor }}>
+                            PASTE THIS IF BUTTON BROKE:
                         </Text>
-                        <Link style={{ ...link, color: primary }} href={url}>
+                        <Link style={{ ...link, color: brandColor, backgroundColor: secondaryBackground }} href={url}>
                             {url}
                         </Link>
                     </Section>
 
-                    <Section style={{ ...footer, backgroundColor: muted }}>
-                        <Text style={{ ...footerText, color: mutedForeground }}>
-                            © {new Date().getFullYear()} {appName}. All rights reserved.
+                    <Section style={{ ...footer, borderTop: `2px solid ${borderColor}` }}>
+                        <Text style={{ ...footerText, color: textColor }}>
+                            © {new Date().getFullYear()} {appName}. NO RIGHTS RESERVED.
                         </Text>
                     </Section>
                 </Container>

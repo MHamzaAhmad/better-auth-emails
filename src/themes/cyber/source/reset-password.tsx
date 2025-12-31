@@ -18,13 +18,13 @@ interface ResetPasswordEmailProps {
     userName?: string;
     appName: string;
     expiresIn?: string;
-    primary: string;
-    primaryForeground: string;
-    background: string;
-    foreground: string;
-    muted: string;
-    mutedForeground: string;
-    border: string;
+    brandColor: string;
+    buttonText: string;
+    backgroundColor: string;
+    textColor: string;
+    secondaryBackground: string;
+    secondaryTextColor: string;
+    borderColor: string;
 }
 
 export const ResetPasswordEmail = ({
@@ -32,13 +32,13 @@ export const ResetPasswordEmail = ({
     userName = 'there',
     appName = 'MyApp',
     expiresIn = '1 hour',
-    primary = '#6366f1',
-    primaryForeground = '#ffffff',
-    background = '#ffffff',
-    foreground = '#0f172a',
-    muted = '#f1f5f9',
-    mutedForeground = '#64748b',
-    border = '#e2e8f0',
+    brandColor = '#00ff41',
+    buttonText = '#000000',
+    backgroundColor = '#000000',
+    textColor = '#00ff41',
+    secondaryBackground = '#0d0d0d',
+    secondaryTextColor = '#008f11',
+    borderColor = '#00ff41',
 }: ResetPasswordEmailProps) => {
     const previewText = `Reset your password for ${appName}`;
 
@@ -46,49 +46,53 @@ export const ResetPasswordEmail = ({
         <Html>
             <Head />
             <Preview>{previewText}</Preview>
-            <Body style={{ ...main, backgroundColor: background, color: foreground }}>
-                <Container style={{ ...container, borderColor: border, backgroundColor: background }}>
-                    <Section style={{ ...header, borderColor: border }}>
-                        <Text style={{ ...logo, color: primary }}>&gt;_ {appName}</Text>
+            <Body style={{ ...main, backgroundColor: backgroundColor }}>
+                <Container style={{
+                    ...container,
+                    borderColor: borderColor,
+                    boxShadow: `0 0 10px ${borderColor}`
+                }}>
+                    <Section style={{ ...header, borderBottom: `1px solid ${borderColor}` }}>
+                        <Text style={{ ...logo, color: textColor, textShadow: `0 0 5px ${textColor}` }}>{appName}</Text>
                     </Section>
 
                     <Section style={content}>
-                        <Text style={{ ...paragraph, color: foreground }}>
-                            &gt; Initiating password reset protocol for: <span style={{ color: primary }}>{userName}</span>
+                        <Text style={{ ...paragraph, color: textColor }}>
+                            SYSTEM MESSAGE: Hi {userName},
                         </Text>
-                        <Text style={{ ...paragraph, color: foreground }}>
-                            &gt; Authorization required for new credentials.
+                        <Text style={{ ...paragraph, color: textColor }}>
+                            PASSWORD RESET PROTOCOL INITIATED.
                         </Text>
 
                         <Section style={buttonContainer}>
                             <Button
                                 style={{
                                     ...button,
-                                    backgroundColor: primary,
-                                    color: primaryForeground,
-                                    border: `1px solid ${primary}`,
+                                    backgroundColor: brandColor,
+                                    color: buttonText,
+                                    boxShadow: `0 0 10px ${brandColor}`
                                 }}
                                 href={url}
                             >
-                                [ RESET_CREDENTIALS ]
+                                RESET_ACCESS_KEY
                             </Button>
                         </Section>
 
-                        <Text style={{ ...hint, color: mutedForeground }}>
-                            &gt; TTL: {expiresIn}. Ignore command if unauthorized.
+                        <Text style={{ ...hint, color: secondaryTextColor, border: `1px dashed ${secondaryTextColor}`, padding: '10px' }}>
+                            SESSION TERMINATES IN: {expiresIn}
                         </Text>
 
-                        <Text style={{ ...hint, color: mutedForeground }}>
-                            &gt; Fallback link:
+                        <Text style={{ ...hint, color: secondaryTextColor }}>
+                            MANUAL OVERRIDE:
                         </Text>
-                        <Link style={{ ...link, color: primary }} href={url}>
+                        <Link style={{ ...link, color: brandColor }} href={url}>
                             {url}
                         </Link>
                     </Section>
 
-                    <Section style={{ ...footer, borderColor: border }}>
-                        <Text style={{ ...footerText, color: mutedForeground }}>
-                            // © {new Date().getFullYear()} {appName}. System.AllRightsReserved
+                    <Section style={{ ...footer, borderTop: `1px solid ${borderColor}` }}>
+                        <Text style={{ ...footerText, color: secondaryTextColor }}>
+                            © {new Date().getFullYear()} {appName}. SYSTEM OPTIMIZED.
                         </Text>
                     </Section>
                 </Container>

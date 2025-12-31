@@ -10,11 +10,11 @@ export const name = 'elegant';
  * Default colors for elegant theme - Minimalist Outline
  */
 export const defaultColors: ThemeColors = {
-    primary: '#000000',
-    primaryForeground: '#ffffff',
-    background: '#ffffff',
-    foreground: '#000000',
-    muted: '#fafafa',
-    mutedForeground: '#666666',
-    border: '#eaeaea', // Visible light gray border
+    brandColor: '#111827', // Slate-900
+    buttonText: '#ffffff',
+    backgroundColor: '#ffffff',
+    textColor: '#1f2937', // Slate-800
+    secondaryBackground: '#f3f4f6', // Slate-100
+    secondaryTextColor: '#6b7280', // Slate-500
+    borderColor: '#e5e7eb', // Slate-200 Visible light gray border
 };

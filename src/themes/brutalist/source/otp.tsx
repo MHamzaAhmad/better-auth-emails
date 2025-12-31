@@ -15,13 +15,13 @@ interface OtpEmailProps {
     type: 'sign-in' | 'email-verification' | 'forget-password';
     userName?: string;
     appName: string;
-    primary: string;
-    primaryForeground: string;
-    background: string;
-    foreground: string;
-    muted: string;
-    mutedForeground: string;
-    border: string;
+    brandColor: string;
+    buttonText: string;
+    backgroundColor: string;
+    textColor: string;
+    secondaryBackground: string;
+    secondaryTextColor: string;
+    borderColor: string;
 }
 
 const typeMessages = {
@@ -35,13 +35,13 @@ export const OtpEmail = ({
     type = 'email-verification',
     userName = 'there',
     appName = 'MyApp',
-    primary = '#6366f1',
-    primaryForeground = '#ffffff',
-    background = '#ffffff',
-    foreground = '#0f172a',
-    muted = '#f1f5f9',
-    mutedForeground = '#64748b',
-    border = '#e2e8f0',
+    brandColor = '#000000',
+    buttonText = '#ffffff',
+    backgroundColor = '#ffffff',
+    textColor = '#000000',
+    secondaryBackground = '#e0e0e0',
+    secondaryTextColor = '#404040',
+    borderColor = '#000000',
 }: OtpEmailProps) => {
     const previewText = `Your verification code for ${appName}`;
 
@@ -49,37 +49,39 @@ export const OtpEmail = ({
         <Html>
             <Head />
             <Preview>{previewText}</Preview>
-            <Body style={{ ...main, backgroundColor: muted }}>
-                <Container style={container}>
-                    <Section style={header}>
-                        <Text style={{ ...logo, color: foreground }}>{appName}</Text>
+            <Body style={{ ...main, backgroundColor: secondaryBackground }}>
+                <Container style={{
+                    ...container,
+                    backgroundColor: backgroundColor,
+                    borderColor: borderColor,
+                    boxShadow: `4px 4px 0 0 ${borderColor}`
+                }}>
+                    <Section style={{ ...header, borderBottom: `2px solid ${borderColor}` }}>
+                        <Text style={{ ...logo, color: textColor }}>{appName}</Text>
                     </Section>
 
-                    <Hr style={{ ...hr, borderColor: border }} />
-
                     <Section style={content}>
-                        <Text style={{ ...paragraph, color: foreground }}>
+                        <Text style={{ ...paragraph, color: textColor }}>
                             Hi {userName},
                         </Text>
-                        <Text style={{ ...paragraph, color: foreground }}>
-                            Use the following code to {typeMessages[type]}:
+                        <Text style={{ ...paragraph, color: textColor }}>
+                            USE THIS CODE TO {typeMessages[type].toUpperCase()}:
                         </Text>
 
-                        <Section style={codeContainer}>
-                            <Text style={{ ...code, color: foreground, backgroundColor: muted }}>
+                        <Section style={{ ...codeContainer, backgroundColor: secondaryBackground, borderColor: borderColor, border: `2px solid ${borderColor}`, boxShadow: `4px 4px 0 0 ${borderColor}` }}>
+                            <Text style={{ ...code, color: textColor }}>
                                 {otp}
                             </Text>
                         </Section>
 
-                        <Text style={{ ...hint, color: mutedForeground }}>
-                            This code will expire in 10 minutes. If you didn't request
-                            this, you can safely ignore this email.
+                        <Text style={{ ...hint, color: textColor, border: `1px solid ${borderColor}`, padding: '12px' }}>
+                            CODE DIES IN 10 MIN.
                         </Text>
                     </Section>
 
-                    <Section style={{ ...footer, backgroundColor: muted }}>
-                        <Text style={{ ...footerText, color: mutedForeground }}>
-                            © {new Date().getFullYear()} {appName}. All rights reserved.
+                    <Section style={{ ...footer, borderTop: `2px solid ${borderColor}` }}>
+                        <Text style={{ ...footerText, color: textColor }}>
+                            © {new Date().getFullYear()} {appName}. NO RIGHTS RESERVED.
                         </Text>
                     </Section>
                 </Container>

@@ -17,13 +17,13 @@ interface MagicLinkEmailProps {
     userName?: string;
     appName: string;
     expiresIn?: string;
-    primary: string;
-    primaryForeground: string;
-    background: string;
-    foreground: string;
-    muted: string;
-    mutedForeground: string;
-    border: string;
+    brandColor: string;
+    buttonText: string;
+    backgroundColor: string;
+    textColor: string;
+    secondaryBackground: string;
+    secondaryTextColor: string;
+    borderColor: string;
 }
 
 export const MagicLinkEmail = ({
@@ -31,13 +31,13 @@ export const MagicLinkEmail = ({
     userName = 'there',
     appName = 'MyApp',
     expiresIn = '15 minutes',
-    primary = '#6366f1',
-    primaryForeground = '#ffffff',
-    background = '#ffffff',
-    foreground = '#0f172a',
-    muted = '#f1f5f9',
-    mutedForeground = '#64748b',
-    border = '#e2e8f0',
+    brandColor = '#111827',
+    buttonText = '#ffffff',
+    backgroundColor = '#ffffff',
+    textColor = '#1f2937',
+    secondaryBackground = '#f3f4f6',
+    secondaryTextColor = '#6b7280',
+    borderColor = '#e5e7eb',
 }: MagicLinkEmailProps) => {
     const previewText = `Sign in to ${appName}`;
 
@@ -45,31 +45,30 @@ export const MagicLinkEmail = ({
         <Html>
             <Head />
             <Preview>{previewText}</Preview>
-            <Body style={{ ...main, backgroundColor: background }}>
-                <Container style={{ ...container, borderColor: border }}>
+            <Body style={{ ...main, backgroundColor: secondaryBackground }}>
+                <Container style={{ ...container, backgroundColor: backgroundColor, borderColor: borderColor }}>
                     {/* Header */}
-                    <Section style={header}>
-                        <Text style={{ ...logo, color: foreground }}>{appName}</Text>
+                    <Section style={{ ...header, borderBottom: `1px solid ${borderColor}` }}>
+                        <Text style={{ ...logo, color: textColor }}>{appName}</Text>
                     </Section>
-
-                    <Hr style={{ ...hr, borderColor: border }} />
 
                     {/* Content */}
                     <Section style={content}>
-                        <Text style={{ ...paragraph, color: foreground }}>
+                        <Text style={{ ...paragraph, color: textColor }}>
                             Hi {userName},
                         </Text>
-                        <Text style={{ ...paragraph, color: foreground }}>
-                            Click the button below to sign in to your account.
+                        <Text style={{ ...paragraph, color: textColor }}>
+                            Click the button below to sign in to your account. No password
+                            needed!
                         </Text>
 
                         <Section style={buttonContainer}>
                             <Button
                                 style={{
                                     ...button,
-                                    backgroundColor: background,
-                                    color: primary,
-                                    border: `1px solid ${primary}`,
+                                    backgroundColor: 'transparent',
+                                    color: brandColor,
+                                    border: `1px solid ${brandColor}`,
                                 }}
                                 href={url}
                             >
@@ -77,22 +76,24 @@ export const MagicLinkEmail = ({
                             </Button>
                         </Section>
 
-                        <Text style={{ ...hint, color: mutedForeground }}>
+                        <Text style={{ ...hint, color: secondaryTextColor }}>
                             This link will expire in {expiresIn}. If you didn't request
                             this, you can safely ignore this email.
                         </Text>
 
-                        <Text style={{ ...hint, color: mutedForeground }}>
-                            If the button doesn't work, copy and paste this link:
+                        <Hr style={{ ...hr, borderColor: borderColor }} />
+
+                        <Text style={{ ...hint, color: secondaryTextColor }}>
+                            Or paste this link into your browser:
                         </Text>
-                        <Link style={{ ...link, color: primary }} href={url}>
+                        <Link style={{ ...link, color: brandColor }} href={url}>
                             {url}
                         </Link>
                     </Section>
 
                     {/* Footer */}
-                    <Section style={{ ...footer, borderColor: border }}>
-                        <Text style={{ ...footerText, color: mutedForeground }}>
+                    <Section style={footer}>
+                        <Text style={{ ...footerText, color: secondaryTextColor }}>
                             © {new Date().getFullYear()} {appName}. All rights reserved.
                         </Text>
                     </Section>

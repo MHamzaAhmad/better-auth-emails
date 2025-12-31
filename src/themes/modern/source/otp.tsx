@@ -16,13 +16,13 @@ interface OtpEmailProps {
     type: 'sign-in' | 'email-verification' | 'forget-password';
     userName?: string;
     appName: string;
-    primary: string;
-    primaryForeground: string;
-    background: string;
-    foreground: string;
-    muted: string;
-    mutedForeground: string;
-    border: string;
+    brandColor: string;
+    buttonText: string;
+    backgroundColor: string;
+    textColor: string;
+    secondaryBackground: string;
+    secondaryTextColor: string;
+    borderColor: string;
 }
 
 const typeMessages = {
@@ -36,13 +36,13 @@ export const OtpEmail = ({
     type = 'email-verification',
     userName = 'there',
     appName = 'MyApp',
-    primary = '#8b5cf6',
-    primaryForeground = '#ffffff',
-    background = '#fafafa',
-    foreground = '#18181b',
-    muted = '#f4f4f5',
-    mutedForeground = '#71717a',
-    border = '#e4e4e7',
+    brandColor = '#8b5cf6',
+    buttonText = '#ffffff',
+    backgroundColor = '#fafafa',
+    textColor = '#18181b',
+    secondaryBackground = '#f4f4f5',
+    secondaryTextColor = '#71717a',
+    borderColor = '#e4e4e7',
 }: OtpEmailProps) => {
     const previewText = `Your code for ${appName}`;
 
@@ -50,44 +50,41 @@ export const OtpEmail = ({
         <Html>
             <Head />
             <Preview>{previewText}</Preview>
-            <Body style={{ ...main, backgroundColor: muted }}>
+            <Body style={{ ...main, backgroundColor: secondaryBackground }}>
                 <Container style={container}>
-                    <Section style={{ ...card, backgroundColor: background, borderColor: border }}>
-                        <Section style={{ ...headerBar, backgroundColor: primary }} />
+                    {/* Centered card layout */}
+                    <Section style={{ ...card, backgroundColor: backgroundColor, borderColor: borderColor }}>
+                        {/* Centered header with accent bar */}
+                        <Section style={{ ...headerBar, backgroundColor: brandColor }} />
 
                         <Section style={cardContent}>
-                            <Heading style={{ ...heading, color: foreground }}>
+                            <Heading style={{ ...heading, color: textColor }}>
                                 {appName}
                             </Heading>
 
-                            <Heading as="h2" style={{ ...subheading, color: foreground }}>
-                                Your Verification Code
+                            <Heading as="h2" style={{ ...subheading, color: textColor }}>
+                                Verify Your Email
                             </Heading>
 
-                            <Text style={{ ...paragraph, color: foreground }}>
-                                Hey {userName}! Use this code to {typeMessages[type]}:
+                            <Text style={{ ...paragraph, color: textColor }}>
+                                Hey {userName}! 👋
+                            </Text>
+                            <Text style={{ ...paragraph, color: textColor }}>
+                                Use the following code to {typeMessages[type]}
                             </Text>
 
-                            {/* Large prominent code display */}
-                            <Section style={{ ...codeBox, backgroundColor: primary }}>
-                                <Text style={{ ...code, color: primaryForeground }}>
-                                    {otp}
-                                </Text>
-                            </Section>
+                            <Text style={{ ...code, backgroundColor: secondaryBackground, color: brandColor, borderColor: borderColor }}>
+                                {otp}
+                            </Text>
 
-                            <Text style={{ ...hint, color: mutedForeground }}>
+                            <Text style={{ ...hint, color: secondaryTextColor }}>
                                 Code expires in 10 minutes
-                            </Text>
-
-                            <Hr style={{ ...hr, borderColor: border }} />
-
-                            <Text style={{ ...small, color: mutedForeground }}>
-                                Didn't request this? You can safely ignore this email.
                             </Text>
                         </Section>
                     </Section>
 
-                    <Text style={{ ...footer, color: mutedForeground }}>
+                    {/* Footer outside card */}
+                    <Text style={{ ...footer, color: secondaryTextColor }}>
                         © {new Date().getFullYear()} {appName}
                     </Text>
                 </Container>

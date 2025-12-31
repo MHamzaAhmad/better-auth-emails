@@ -19,13 +19,13 @@ interface VerificationEmailProps {
     appName: string;
     expiresIn?: string;
     // Theme colors (injected at render time)
-    primary: string;
-    primaryForeground: string;
-    background: string;
-    foreground: string;
-    muted: string;
-    mutedForeground: string;
-    border: string;
+    brandColor: string;
+    buttonText: string;
+    backgroundColor: string;
+    textColor: string;
+    secondaryBackground: string;
+    secondaryTextColor: string;
+    borderColor: string;
 }
 
 export const VerificationEmail = ({
@@ -33,13 +33,13 @@ export const VerificationEmail = ({
     userName = 'there',
     appName = 'MyApp',
     expiresIn = '24 hours',
-    primary = '#6366f1',
-    primaryForeground = '#ffffff',
-    background = '#ffffff',
-    foreground = '#0f172a',
-    muted = '#f1f5f9',
-    mutedForeground = '#64748b',
-    border = '#e2e8f0',
+    brandColor = '#1a1a1a',
+    buttonText = '#ffffff',
+    backgroundColor = '#fdfbf7',
+    textColor = '#1a1a1a',
+    secondaryBackground = '#f0ede6',
+    secondaryTextColor = '#666666',
+    borderColor = '#dcd8d0',
 }: VerificationEmailProps) => {
     const previewText = `Verify your email for ${appName}`;
 
@@ -47,29 +47,27 @@ export const VerificationEmail = ({
         <Html>
             <Head />
             <Preview>{previewText}</Preview>
-            <Body style={{ ...main, backgroundColor: background, color: foreground }}>
-                <Container style={{ ...container, borderColor: border }}>
+            <Body style={{ ...main, backgroundColor: backgroundColor, color: textColor }}>
+                <Container style={{ ...container, borderColor: borderColor }}>
                     {/* Header */}
-                    <Section style={{ ...header, borderBottomColor: border }}>
-                        <Text style={{ ...logo, color: foreground }}>{appName}</Text>
+                    <Section style={{ ...header, borderBottom: `1px solid ${borderColor}` }}>
+                        <Text style={logo}>{appName}</Text>
                     </Section>
 
                     {/* Content */}
                     <Section style={content}>
-                        <Text style={{ ...paragraph, color: foreground }}>
-                            Hi {userName},
-                        </Text>
-                        <Text style={{ ...paragraph, color: foreground }}>
-                            Thank you for signing up! Please verify your email address by
-                            clicking the button below.
+                        <Text style={paragraph}>Hi {userName},</Text>
+                        <Text style={paragraph}>
+                            Thank you for signing up! Please verify your email address to
+                            complete your registration.
                         </Text>
 
                         <Section style={buttonContainer}>
                             <Button
                                 style={{
                                     ...button,
-                                    backgroundColor: primary,
-                                    color: primaryForeground,
+                                    backgroundColor: brandColor,
+                                    color: buttonText,
                                 }}
                                 href={url}
                             >
@@ -77,28 +75,29 @@ export const VerificationEmail = ({
                             </Button>
                         </Section>
 
-                        <Text style={{ ...hint, color: mutedForeground }}>
+                        <Text style={{ ...hint, color: secondaryTextColor }}>
                             This link will expire in {expiresIn}. If you didn't create an
                             account, you can safely ignore this email.
                         </Text>
 
-                        <Text style={{ ...hint, color: mutedForeground }}>
-                            If the button doesn't work, copy and paste this link into your
+                        <Hr style={{ ...hr, borderColor: borderColor }} />
+
+                        <Text style={{ ...hint, color: secondaryTextColor }}>
+                            If the button above doesn't work, paste this link into your web
                             browser:
                         </Text>
-                        <Link style={{ ...link, color: primary }} href={url}>
+                        <Link style={{ ...link, color: brandColor }} href={url}>
                             {url}
                         </Link>
                     </Section>
 
                     {/* Footer */}
-                    {/* Footer */}
-                    <Section style={{ ...footer, borderTopColor: border, backgroundColor: muted }}>
-                        <Text style={{ ...footerText, color: mutedForeground }}>
-                            © {new Date().getFullYear()} {appName}. All Rights Reserved.
+                    <Section style={{ ...footer, backgroundColor: secondaryBackground, borderTop: `1px solid ${borderColor}` }}>
+                        <Text style={{ ...footerText, color: secondaryTextColor }}>
+                            © {new Date().getFullYear()} {appName}. All rights reserved.
                         </Text>
-                        <Text style={{ ...footerHint, color: mutedForeground }}>
-                            You are receiving this because you signed up for {appName}.
+                        <Text style={{ ...footerText, color: secondaryTextColor }}>
+                            You received this email because you signed up for {appName}.
                         </Text>
                     </Section>
                 </Container>

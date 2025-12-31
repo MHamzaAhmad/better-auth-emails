@@ -18,13 +18,13 @@ interface ResetPasswordEmailProps {
     userName?: string;
     appName: string;
     expiresIn?: string;
-    primary: string;
-    primaryForeground: string;
-    background: string;
-    foreground: string;
-    muted: string;
-    mutedForeground: string;
-    border: string;
+    brandColor: string;
+    buttonText: string;
+    backgroundColor: string;
+    textColor: string;
+    secondaryBackground: string;
+    secondaryTextColor: string;
+    borderColor: string;
 }
 
 export const ResetPasswordEmail = ({
@@ -32,13 +32,13 @@ export const ResetPasswordEmail = ({
     userName = 'there',
     appName = 'MyApp',
     expiresIn = '1 hour',
-    primary = '#8b5cf6',
-    primaryForeground = '#ffffff',
-    background = '#fafafa',
-    foreground = '#18181b',
-    muted = '#f4f4f5',
-    mutedForeground = '#71717a',
-    border = '#e4e4e7',
+    brandColor = '#8b5cf6',
+    buttonText = '#ffffff',
+    backgroundColor = '#fafafa',
+    textColor = '#18181b',
+    secondaryBackground = '#f4f4f5',
+    secondaryTextColor = '#71717a',
+    borderColor = '#e4e4e7',
 }: ResetPasswordEmailProps) => {
     const previewText = `Reset your password for ${appName}`;
 
@@ -46,52 +46,55 @@ export const ResetPasswordEmail = ({
         <Html>
             <Head />
             <Preview>{previewText}</Preview>
-            <Body style={{ ...main, backgroundColor: muted }}>
+            <Body style={{ ...main, backgroundColor: secondaryBackground }}>
                 <Container style={container}>
-                    <Section style={{ ...card, backgroundColor: background, borderColor: border }}>
-                        <Section style={{ ...headerBar, backgroundColor: primary }} />
+                    {/* Centered card layout */}
+                    <Section style={{ ...card, backgroundColor: backgroundColor, borderColor: borderColor }}>
+                        {/* Centered header with accent bar */}
+                        <Section style={{ ...headerBar, backgroundColor: brandColor }} />
 
                         <Section style={cardContent}>
-                            <Heading style={{ ...heading, color: foreground }}>
+                            <Heading style={{ ...heading, color: textColor }}>
                                 {appName}
                             </Heading>
 
-                            <Heading as="h2" style={{ ...subheading, color: foreground }}>
-                                Reset Your Password
+                            <Heading as="h2" style={{ ...subheading, color: textColor }}>
+                                Reset Password
                             </Heading>
 
-                            <Text style={{ ...paragraph, color: foreground }}>
-                                Hey {userName}! 🔐
+                            <Text style={{ ...paragraph, color: textColor }}>
+                                Hey {userName}! 👋
                             </Text>
-                            <Text style={{ ...paragraph, color: foreground }}>
-                                Someone requested a password reset for your account.
-                                Click below to set a new password.
+                            <Text style={{ ...paragraph, color: textColor }}>
+                                Forgot your password? No problem! Click the button below to
+                                create a new one.
                             </Text>
 
                             <Button
                                 style={{
                                     ...button,
-                                    backgroundColor: primary,
-                                    color: primaryForeground,
+                                    backgroundColor: brandColor,
+                                    color: buttonText,
                                 }}
                                 href={url}
                             >
                                 Reset Password
                             </Button>
 
-                            <Text style={{ ...hint, color: mutedForeground }}>
+                            <Text style={{ ...hint, color: secondaryTextColor }}>
                                 Link expires in {expiresIn}
                             </Text>
 
-                            <Hr style={{ ...hr, borderColor: border }} />
+                            <Hr style={{ ...hr, borderColor: borderColor }} />
 
-                            <Text style={{ ...small, color: mutedForeground }}>
-                                Didn't request this? Ignore this email.
+                            <Text style={{ ...small, color: secondaryTextColor }}>
+                                Or copy this URL: <Link style={{ color: brandColor }} href={url}>{url}</Link>
                             </Text>
                         </Section>
                     </Section>
 
-                    <Text style={{ ...footer, color: mutedForeground }}>
+                    {/* Footer outside card */}
+                    <Text style={{ ...footer, color: secondaryTextColor }}>
                         © {new Date().getFullYear()} {appName}
                     </Text>
                 </Container>
