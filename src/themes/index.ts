@@ -30,9 +30,7 @@ export async function loadTheme(type: ThemeType): Promise<ThemeModule> {
         case 'modern':
             theme = (await import('./modern/index')).default;
             break;
-        case 'simple':
-            theme = (await import('./simple/index')).default;
-            break;
+
         case 'classic':
             theme = (await import('./classic/index')).default;
             break;

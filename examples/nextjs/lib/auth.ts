@@ -10,7 +10,7 @@ export const emails = createEmails({
     apiKey: process.env.RESEND_API_KEY!,
     from: 'hamza@no-reply.pagereport.app',
     appName: 'Next.js Example',
-    theme: "cyber",
+    theme: "simple",
     colors: {
         brandColor: "#252525",
         buttonText: "#fdfdfd",
