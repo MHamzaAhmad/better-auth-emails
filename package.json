@@ -1,7 +1,7 @@
 {
   "name": "better-auth-emails",
   "version": "0.1.0",
-  "description": "A lightweight, customizable email plugin for Better Auth with pre-compiled React Email templates and theme support",
+  "description": "A lightweight (< 1.5KB gzipped), customizable email plugin for Better Auth with pre-compiled templates and theme support",
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
@@ -41,11 +41,18 @@
     "resend",
     "email-templates"
   ],
-  "author": "",
+  "author": "MHamzaAhmad",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": ""
+    "url": "git+https://github.com/MHamzaAhmad/better-auth-emails.git"
+  },
+  "bugs": {
+    "url": "https://github.com/MHamzaAhmad/better-auth-emails/issues"
+  },
+  "homepage": "https://github.com/MHamzaAhmad/better-auth-emails#readme",
+  "publishConfig": {
+    "access": "public"
   },
   "peerDependencies": {
     "better-auth": "^1.0.0",

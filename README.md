@@ -1,13 +1,13 @@
 # Better Auth Emails
 
-A lightweight, framework-agnostic email plugin for [Better Auth](https://github.com/better-auth/better-auth) with pre-compiled **React Email** templates and strict type support.
+A lightweight, framework-agnostic email plugin for [Better Auth](https://github.com/better-auth/better-auth) with pre-compiled templates and strict type support.
 
 ## Features
 
 - 🚀 **Simple API** - Configure once, use everywhere with direct passthrough
 - 📧 **All Email Types** - Verification, Password Reset, Magic Link, OTP
-- 🎨 **Theming** - Built-in `minimal` and `modern` themes with **complete layouts** (not just colors)
-- 🏗️ **Zero Runtime** - React Email templates are compiled to tiny static HTML (~6KB) at build time
+- 🎨 **Theming** - Built-in themes with **complete layouts** (not just colors)
+- 🏗️ **Zero Runtime** - **< 1.5KB gzipped** main bundle, with lazy-loaded themes (~2KB gzipped each)
 - 🔒 **Type-safe** - Strict TypeScript types for customization
 
 ## Installation
@@ -17,92 +17,90 @@ npm install better-auth-emails resend
 ```
 
 ## Quick Start
+Here is a very simple example of how to use it with Next.js and Resend.
 
-```ts
-import { createEmails } from 'better-auth-emails';
+```ts title="lib/auth.ts"
 import { betterAuth } from 'better-auth';
-import { magicLink, emailOTP } from 'better-auth/plugins';
+import { createEmails } from 'better-auth-emails';
+import Database from 'better-sqlite3';
 
-// 1. Configure once
-const emails = createEmails({
-  provider: 'resend',
-  apiKey: process.env.RESEND_API_KEY!,
-  from: 'hello@myapp.com',
-  appName: 'MyApp',
-  theme: 'modern', // or 'minimal'
+const db = new Database('local.sqlite');
+
+// 1. Configure emails once
+export const emails = createEmails({
+    provider: 'resend',
+    apiKey: process.env.RESEND_API_KEY!,
+    from: 'hello@myapp.com',
+    appName: 'Next.js Example',
+    theme: "classic",
+    colors: {
+        brandColor: "#252525",
+        buttonText: "#fdfdfd",
+        backgroundColor: "#dad9d9",
+        textColor: "#000000",
+        secondaryBackground: "#252525",
+        secondaryTextColor: "#fdfdfd",
+        borderColor: "#252525",
+    }
 });
 
 // 2. Use with Better Auth - direct passthrough!
 export const auth = betterAuth({
-  // Email verification
-  emailVerification: {
-    sendVerificationEmail: emails.sendVerificationEmail,
-  },
-  
-  // Password reset
-  sendResetPassword: emails.sendResetPassword,
-  
-  plugins: [
-    // Magic link
-    magicLink({
-      sendMagicLink: emails.sendMagicLink,
-    }),
-    
-    // OTP codes
-    emailOTP({
-      sendVerificationOTP: emails.sendOTP,
-    }),
-  ],
+    database: db, 
+    emailAndPassword: {
+        enabled: true,
+        requireEmailVerification: true,
+        sendResetPassword: emails.sendResetPassword, // Pass directly inside emailAndPassword
+    },
+    // Direct passthrough - no wrappers needed!
+    emailVerification: {
+        sendVerificationEmail: emails.sendVerificationEmail,
+    },
+    // Plugins works too!
+    // plugins: [
+    //     magicLink({ sendMagicLink: emails.sendMagicLink }),
+    //     emailOTP({ sendVerificationOTP: emails.sendOTP }),
+    // ],
 });
 ```
-
-## API Reference
-
-### `createEmails(config)`
-
-Creates an email sender instance.
-
-```ts
-const emails = createEmails({
-  provider: 'resend',        // Email provider
-  apiKey: 'your-api-key',    // Provider API key
-  from: 'hello@example.com', // Default from address
-  appName: 'MyApp',          // Your app name (shown in emails)
-  theme: 'modern',           // Optional: 'minimal' | 'modern'
-  colors: {                  // Optional: custom colors
-    primary: '#6366f1',
-  },
-});
-```
-
-### Email Functions
-
-| Function | Signature | Use Case |
-|----------|-----------|----------|
-| `sendVerificationEmail` | `({ user, url }) => Promise<void>` | Email verification links |
-| `sendResetPassword` | `({ user, url }) => Promise<void>` | Password reset links |
-| `sendMagicLink` | `({ email, url }) => Promise<void>` | Passwordless login |
-| `sendOTP` | `({ email, otp, type }) => Promise<void>` | One-time passwords |
 
 ## Themes
 
-Built-in themes:
+<details>
+<summary><strong>Brutalist</strong></summary>
+<br>
+<img src="https://res.cloudinary.com/dzvygdpmu/image/upload/v1767222973/better-auth-emails/Screenshot_2026-01-01_at_4.11.19_AM_uzvn5r.png" alt="Brutalist Theme" width="600" />
+</details>
 
-- **minimal** - Clean, professional design
-- **modern** - Bold, contemporary design
+<details>
+<summary><strong>Classic</strong></summary>
+<br>
+<img src="https://res.cloudinary.com/dzvygdpmu/image/upload/v1767222974/better-auth-emails/Screenshot_2026-01-01_at_4.11.31_AM_zjpyuw.png" alt="Classic Theme" width="600" />
+</details>
 
-Custom colors:
+<details>
+<summary><strong>Clean</strong></summary>
+<br>
+<img src="https://res.cloudinary.com/dzvygdpmu/image/upload/v1767222974/better-auth-emails/Screenshot_2026-01-01_at_4.11.42_AM_pfkooh.png" alt="Clean Theme" width="600" />
+</details>
 
-```ts
-const emails = createEmails({
-  // ...
-  colors: {
-    primary: '#6366f1',
-    background: '#ffffff',
-    foreground: '#0f172a',
-  },
-});
-```
+<details>
+<summary><strong>Cyber</strong></summary>
+<br>
+<img src="https://res.cloudinary.com/dzvygdpmu/image/upload/v1767222974/better-auth-emails/Screenshot_2026-01-01_at_4.11.53_AM_hlunmt.png" alt="Cyber Theme" width="600" />
+</details>
+
+<details>
+<summary><strong>Modern</strong></summary>
+<br>
+<img src="https://res.cloudinary.com/dzvygdpmu/image/upload/v1767222975/better-auth-emails/Screenshot_2026-01-01_at_4.12.18_AM_kbxhtn.png" alt="Modern Theme" width="600" />
+</details>
+
+<details>
+<summary><strong>Elegant</strong></summary>
+<br>
+<img src="https://res.cloudinary.com/dzvygdpmu/image/upload/v1767222975/better-auth-emails/Screenshot_2026-01-01_at_4.12.04_AM_trkv01.png" alt="Elegant Theme" width="600" />
+</details>
 
 ## License
 
