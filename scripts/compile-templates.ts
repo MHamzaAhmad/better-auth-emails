@@ -77,7 +77,18 @@ function compileTemplate(name: string): string {
         console.warn(`${name} template warnings:`, result.errors);
     }
 
-    return result.html;
+    // Aggressive post-minification
+    let html = result.html;
+    // Remove all newlines and extra spaces between tags
+    html = html.replace(/>\s+</g, '><');
+    // Remove spaces around = in attributes
+    html = html.replace(/\s*=\s*/g, '=');
+    // Collapse multiple spaces to one
+    html = html.replace(/\s{2,}/g, ' ');
+    // Trim
+    html = html.trim();
+
+    return html;
 }
 
 /**
