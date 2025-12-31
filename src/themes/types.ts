@@ -57,7 +57,6 @@ export interface VerificationEmailData {
     url: string;
     userName?: string;
     appName: string;
-    expiresIn?: string;
 }
 
 /**

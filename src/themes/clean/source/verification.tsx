@@ -17,7 +17,7 @@ interface VerificationEmailProps {
     url: string;
     userName?: string;
     appName: string;
-    expiresIn?: string;
+
     // Theme colors (injected at render time)
     brandColor: string;
     buttonText: string;
@@ -32,7 +32,7 @@ export const VerificationEmail = ({
     url = 'https://example.com/verify',
     userName = 'there',
     appName = 'MyApp',
-    expiresIn = '24 hours',
+
     brandColor = '#6366f1',
     buttonText = '#ffffff',
     backgroundColor = '#ffffff',
@@ -78,7 +78,7 @@ export const VerificationEmail = ({
                         </Section>
 
                         <Text style={{ ...hint, color: secondaryTextColor }}>
-                            This link will expire in {expiresIn}. If you didn't create an
+                            If you didn't create an
                             account, you can safely ignore this email.
                         </Text>
 
