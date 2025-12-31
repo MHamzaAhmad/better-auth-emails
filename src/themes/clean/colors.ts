@@ -4,7 +4,7 @@ import type { ThemeColors } from '../types';
  * Minimal theme - clean, simple, professional
  * Best for corporate and professional applications
  */
-export const name = 'minimal';
+export const name = 'clean';
 
 /**
  * Default colors for minimal theme - clean indigo palette

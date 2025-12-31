@@ -101,7 +101,7 @@ export interface Emails {
  * ```
  */
 export function createEmails(config: EmailsConfig): Emails {
-    const theme = getTheme(config.theme ?? 'minimal');
+    const theme = getTheme(config.theme ?? 'clean');
     const colors = mergeColors(theme.defaultColors, config.colors);
     const provider = createProvider(config.provider, {
         apiKey: config.apiKey,

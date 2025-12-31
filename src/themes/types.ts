@@ -86,4 +86,4 @@ export interface ThemeModule {
 /**
  * Available theme types
  */
-export type ThemeType = 'minimal' | 'modern';
+export type ThemeType = 'clean' | 'modern' | 'simple' | 'classic' | 'elegant' | 'brutalist' | 'cyber';

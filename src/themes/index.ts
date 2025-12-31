@@ -10,8 +10,13 @@ export type {
 
 import type { ThemeColors, ThemeModule, ThemeType } from './types';
 
-import minimalTheme from './minimal/index';
+import cleanTheme from './clean/index';
 import modernTheme from './modern/index';
+import simpleTheme from './simple/index';
+import classicTheme from './classic/index';
+import elegantTheme from './elegant/index';
+import brutalistTheme from './brutalist/index';
+import cyberTheme from './cyber/index';
 
 /**
  * Async theme loader (RSC/Next.js compatible)
@@ -19,10 +24,20 @@ import modernTheme from './modern/index';
  */
 export async function loadTheme(type: ThemeType): Promise<ThemeModule> {
     switch (type) {
-        case 'minimal':
-            return (await import('./minimal/index')).default;
+        case 'clean':
+            return (await import('./clean/index')).default;
         case 'modern':
             return (await import('./modern/index')).default;
+        case 'simple':
+            return (await import('./simple/index')).default;
+        case 'classic':
+            return (await import('./classic/index')).default;
+        case 'elegant':
+            return (await import('./elegant/index')).default;
+        case 'brutalist':
+            return (await import('./brutalist/index')).default;
+        case 'cyber':
+            return (await import('./cyber/index')).default;
         default:
             throw new Error(`Unknown theme: ${type}`);
     }
@@ -34,8 +49,13 @@ export async function loadTheme(type: ThemeType): Promise<ThemeModule> {
  */
 export function getTheme(type: ThemeType): ThemeModule {
     const themes: Record<ThemeType, ThemeModule> = {
-        minimal: minimalTheme,
+        clean: cleanTheme,
         modern: modernTheme,
+        simple: simpleTheme,
+        classic: classicTheme,
+        elegant: elegantTheme,
+        brutalist: brutalistTheme,
+        cyber: cyberTheme,
     };
     return themes[type];
 }
