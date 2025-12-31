@@ -46,7 +46,7 @@ export default function Home() {
         const formData = new FormData(e.currentTarget);
         const email = formData.get("email") as string;
 
-        const { data, error } = await authClient.forgetPassword({
+        const { data, error } = await authClient.requestPasswordReset({
             email,
             redirectTo: "/reset-password",
         });

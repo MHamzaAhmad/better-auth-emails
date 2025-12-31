@@ -12,13 +12,13 @@ export const emails = createEmails({
     appName: 'Next.js Example',
     theme: "cyber",
     colors: {
-        brandColor: "#f44336",
-        buttonText: "#05d265ff",
-        backgroundColor: "#2e0101ff",
-        textColor: "#dd189bff",
-        secondaryBackground: "#2e0101ff",
-        secondaryTextColor: "#dd189bff",
-        borderColor: "#2e0101ff",
+        brandColor: "#252525ff",
+        buttonText: "#fdfdfdff",
+        backgroundColor: "#dad9d9ff",
+        textColor: "#000000ff",
+        secondaryBackground: "#252525ff",
+        secondaryTextColor: "#fdfdfdff",
+        borderColor: "#252525ff",
     }
 });
 
@@ -27,14 +27,13 @@ export const auth = betterAuth({
     database: db, // Better Auth auto-detects better-sqlite3
     emailAndPassword: {
         enabled: true,
-        requireEmailVerification: true
+        requireEmailVerification: true,
+        sendResetPassword: emails.sendResetPassword,
     },
-
     // Direct passthrough - no wrappers needed!
     emailVerification: {
         sendVerificationEmail: emails.sendVerificationEmail,
     },
-    sendResetPassword: emails.sendResetPassword,
 
     // Plugins also work with direct passthrough
     // plugins: [

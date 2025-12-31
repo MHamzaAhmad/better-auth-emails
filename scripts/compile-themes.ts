@@ -58,7 +58,7 @@ const minifyOptions = {
     removeComments: true,
     removeRedundantAttributes: true,
     removeEmptyAttributes: true,
-    minifyCSS: true,
+    minifyCSS: false, // Disabled: placeholders like {{brandColor}} break CSS parser
     minifyJS: true,
 };
 
@@ -178,13 +178,13 @@ async function compileTheme(themeName: string): Promise<void> {
                 otp: '{{otp}}',
                 type: 'email-verification',
                 // Colors as placeholders
-                primary: '{{primary}}',
-                primaryForeground: '{{primaryForeground}}',
-                background: '{{background}}',
-                foreground: '{{foreground}}',
-                muted: '{{muted}}',
-                mutedForeground: '{{mutedForeground}}',
-                border: '{{border}}',
+                brandColor: '{{brandColor}}',
+                buttonText: '{{buttonText}}',
+                backgroundColor: '{{backgroundColor}}',
+                textColor: '{{textColor}}',
+                secondaryBackground: '{{secondaryBackground}}',
+                secondaryTextColor: '{{secondaryTextColor}}',
+                borderColor: '{{borderColor}}',
             }));
 
             // Minify HTML
