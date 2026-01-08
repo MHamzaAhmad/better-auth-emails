@@ -13,11 +13,11 @@ A lightweight, framework-agnostic email plugin for [Better Auth](https://github.
 ## Installation
 
 ```bash
-npm install better-auth-emails resend
+npm install better-auth-emails simpleemailapi
 ```
 
 ## Quick Start
-Here is a very simple example of how to use it with Next.js and Resend.
+Here is a very simple example of how to use it with Next.js and SimpleEmailAPI.
 
 ```ts title="lib/auth.ts"
 import { betterAuth } from 'better-auth';
@@ -28,8 +28,8 @@ const db = new Database('local.sqlite');
 
 // 1. Configure emails once
 export const emails = createEmails({
-    provider: 'resend',
-    apiKey: process.env.RESEND_API_KEY!,
+    provider: 'simpleemailapi',
+    apiKey: process.env.SIMPLE_EMAIL_API_KEY!,
     from: 'hello@myapp.com',
     appName: 'Next.js Example',
     theme: "classic",

@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## 0.2.0 - 2026-01-08
+
+### Added
+- Integrated `simpleemailapi` provider
+- Lazily loaded provider dependencies to keep bundle size small
+
+
 ## 0.1.0 - 2026-01-01
 
 ### Added
