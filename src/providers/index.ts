@@ -1,13 +1,15 @@
 import type { EmailProvider } from './base';
 import { ResendProvider } from './resend';
+import { SimpleEmailAPIProvider } from './simpleemailapi';
 
 export type { EmailProvider, EmailMessage, SendResult } from './base';
 export { ResendProvider } from './resend';
+export { SimpleEmailAPIProvider } from './simpleemailapi';
 
 /**
  * Supported email provider types
  */
-export type ProviderType = 'resend';
+export type ProviderType = 'resend' | 'simpleemailapi';
 // Future: | 'sendgrid' | 'mailgun' | 'ses'
 
 /**
@@ -34,6 +36,9 @@ export function createProvider(
     switch (type) {
         case 'resend':
             return new ResendProvider(config);
+
+        case 'simpleemailapi':
+            return new SimpleEmailAPIProvider(config);
 
         default:
             // Exhaustive check - TypeScript will error if we miss a provider
