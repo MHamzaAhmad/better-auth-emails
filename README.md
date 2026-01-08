@@ -2,6 +2,8 @@
 
 A lightweight, framework-agnostic email plugin for [Better Auth](https://github.com/better-auth/better-auth) with pre-compiled templates and strict type support.
 
+> From the creator of [simpleemailapi.dev](https://simpleemailapi.dev) - The developer-first email API.
+
 ## Features
 
 - 🚀 **Simple API** - Configure once, use everywhere with direct passthrough
